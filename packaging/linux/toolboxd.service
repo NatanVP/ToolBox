@@ -1,0 +1,56 @@
+# Unidade systemd de usuário do ToolBox. Instale com `install-release.sh` (release pronto) ou
+# `scripts/install-user.sh` (compila), sem root; remova com o `uninstall-*.sh` correspondente.
+#
+# Endurecimento: só opções que não fecham /dev/input (leitura do mouse) nem /dev/uinput
+# (clone do mouse e teclado virtual); nada de PrivateDevices, DevicePolicy ou ProtectHome.
+# Os programas abertos pelo menu (`launch`, `open_url`, `open_path`) NÃO herdam este sandbox:
+# o daemon os entrega ao gerenciador de usuário com `systemd-run --user`, cada um num serviço
+# transitório `app-toolbox-*.service`. Só sem systemd-run eles nascem aqui dentro (sem novos
+# privilégios, /usr e /etc somente leitura, /tmp privado).
+#
+# Customização: não edite este arquivo (o instalador o atualiza). Use um drop-in:
+#   systemctl --user edit toolboxd.service
+# que grava ~/.config/systemd/user/toolboxd.service.d/override.conf e sobrevive à reinstalação.
+[Unit]
+Description=ToolBox: botões laterais do mouse (menu radial e ditado)
+Documentation=https://github.com/NatanVP/ToolBox
+PartOf=graphical-session.target
+After=graphical-session.target
+# No máximo 5 tentativas em 60 s; depois o systemd desiste. O mouse nunca fica preso: o
+# grab é solto pelo próprio processo ou pelo kernel quando o processo morre.
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/toolboxd
+ExecReload=%h/.local/bin/toolboxd ctl reload
+# SIGTERM: o daemon solta o grab do mouse e apaga o socket. O encerramento ordenado leva no
+# máximo 6 s (SHUTDOWN_BUDGET); 8 s antes do SIGKILL.
+KillSignal=SIGTERM
+TimeoutStopSec=8
+Restart=on-failure
+RestartSec=2
+Environment=RUST_LOG=info
+
+NoNewPrivileges=true
+# strict: todo o sistema de arquivos fica somente leitura, exceto o que está liberado abaixo.
+# Algumas versões do systemd mantêm $XDG_RUNTIME_DIR e $HOME graváveis em unidades de usuário,
+# outras não: a liberação é explícita para não depender disso.
+#   %t                  sockets `toolbox.sock` (controle) e `toolbox-hook.sock` (hook do Handy)
+#   %E/toolbox          configuração (o `-` tolera a pasta ausente)
+#   %S/toolbox          estado futuro do ToolBox (idem)
+#   %D/toolbox          histórico de clipboard com persist = true ($XDG_DATA_HOME; idem)
+ProtectSystem=strict
+ReadWritePaths=%t -%E/toolbox -%S/toolbox -%D/toolbox
+PrivateTmp=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=graphical-session.target

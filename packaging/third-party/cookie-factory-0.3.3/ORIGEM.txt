@@ -1,0 +1,3 @@
+Avisos originais que a crate cookie-factory-0.3.3 não publica no crates.io, copiados sem mudança de
+https://github.com/rust-bakery/cookie-factory no commit d36b805dbd7dd65f2df947235c5bcc573afe2c76
+(o do .cargo_vcs_info.json da crate publicada).

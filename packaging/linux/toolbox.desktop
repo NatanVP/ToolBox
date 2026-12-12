@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=ToolBox
+Comment=Abre o menu radial
+Icon=toolbox
+Exec="@BINDIR@/toolboxd" ctl menu
+Categories=Utility;
+Keywords=menu;radial;ditado;clipboard;
+StartupNotify=false
+Actions=pause;clipboard;
+
+[Desktop Action pause]
+Name=Pausar ou retomar
+Icon=media-playback-pause
+Exec="@BINDIR@/toolboxd" ctl toggle
+
+[Desktop Action clipboard]
+Name=Abrir clipboard
+Icon=edit-paste
+Exec="@BINDIR@/toolboxd" ctl clip

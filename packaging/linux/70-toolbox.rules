@@ -1,0 +1,6 @@
+# ToolBox: acesso do usuário da sessão ativa aos mouses (evdev) e ao uinput.
+# uaccess = ACL só para quem está logado no seat ativo; sai ao trocar de sessão.
+# Teclados NÃO são liberados. Para reverter: apague este arquivo e rode
+#   sudo udevadm control --reload && sudo udevadm trigger
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", ENV{ID_INPUT_KEYBOARD}!="1", TAG+="uaccess"

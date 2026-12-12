@@ -1,0 +1,160 @@
+# Memphis (canvas 20): cores pop com contorno grosso, sombra deslocada e confete no fundo.
+title = "Memphis"
+
+[palette]
+background = "#fff4e0"
+surface = "#ffffff"
+text = "#1b1b1b"
+muted = "#1b1b1b"
+accent = "#00c2a8"
+accent_text = "#1b1b1b"
+border = "#1b1b1b"
+
+[font]
+family = "Rubik"
+weight = 800
+size = 14.0
+
+[backdrop]
+pattern = "confetti"
+pattern_color = "#845ec2"
+
+[ring]
+style = "none"
+focus = "transparent"
+
+[item]
+shape = ["rounded", "circle"]
+size = 62.0
+radius = 12.0
+fill = ["#ff6f91", "#00c2a8", "#ffc75f", "#845ec2"]
+border = "@border"
+border_width = 3.0
+tint_icons = true
+icon = "@text"
+icon_size = 24.0
+
+[item_focus]
+fill = "@text"
+border = "@border"
+border_width = 3.0
+# Em foco, o ícone e a sombra deslocada levam a cor do item.
+icon = ["#ff6f91", "#00c2a8", "#ffc75f", "#845ec2"]
+shadow = { color = ["#ff6f91", "#00c2a8", "#ffc75f", "#845ec2"], x = 6.0, y = 6.0 }
+
+[label]
+content = "none"
+color = "@text"
+focus_color = "@text"
+
+[center]
+shape = "rounded"
+fill = "@surface"
+border = "@border"
+border_width = 3.0
+text = "@text"
+size = 18.0
+tilt_deg = -4.0
+
+[pill]
+fill = "@accent"
+border = "@border"
+border_width = 3.0
+radius = 100.0
+text = "@text"
+size = 14.0
+accent = "@text"
+track = "#1b1b1b33"
+indicator = "dot"
+
+[recording]
+fill = "@accent"
+bars = "@text"
+
+[notice]
+fill = "#ff6f91"
+text = "@text"
+accent = "@text"
+
+[info]
+fill = "@accent"
+text = "@text"
+accent = "@text"
+
+[window]
+background = "@background"
+border = "@border"
+field = "@surface"
+text = "@text"
+dim = "#5a5a5a"
+highlight = "#ffc75f"
+star = "#ff6f91"
+radius = 12.0
+border_width = 3.0
+opacity = 1.0
+shadow = { color = "#845ec2", x = 6.0, y = 6.0 }
+ok = "#008f7a"
+danger = "#e0447a"
+
+[animation]
+open = "elastic"
+duration_ms = 320
+stagger_ms = 55
+
+# Tratamento dos ícones conforme o canvas aprovado.
+[icons]
+stroke_width = 2.4
+shadow = { color = "#ff6f91", x = 2.0, y = 2.0 }
+
+# Quatro versões do canvas aprovado (anim.py, V), na ordem A–D.
+[motion]
+pack = "d"
+
+[[motion.variant]]
+name = "Elástico"
+open = "elastic"
+close = "shrink"
+focus = "wiggle"
+select = "squash"
+burst = false
+loop = "shapes"
+pill = "pop"
+bars = "bars"
+duration_ms = 320
+stagger_ms = 55
+
+[[motion.variant]]
+name = "Confete"
+open = "confetti"
+close = "scatter"
+focus = "jelly"
+select = "squash"
+burst = true
+loop = "confetti"
+pill = "pop"
+bars = "dots"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Rabisco"
+open = "wiggle"
+close = "spinout"
+focus = "tilt"
+select = "press"
+burst = false
+loop = "squiggle"
+pill = "rise"
+bars = "bars"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Ziguezague"
+open = "zigzag"
+close = "dropout"
+focus = "lift"
+select = "squash"
+burst = false
+loop = "zigzag"
+pill = "drop"
+bars = "bars"
+duration_ms = 300

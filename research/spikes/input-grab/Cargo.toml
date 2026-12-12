@@ -1,0 +1,18 @@
+[package]
+name = "input-grab"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Spike 07 do ToolBox (descartável): EVIOCGRAB no mouse físico + clone uinput, curto/longo nos botões laterais."
+license = "MIT"
+
+# Projeto standalone: não pertence a nenhum workspace da raiz.
+[workspace]
+
+[dependencies]
+# Única dependência: as chamadas de sistema (ioctl, poll, signalfd, clock_gettime, getrusage)
+# com os tipos C corretos. Os ioctls de evdev/uinput são montados à mão (ver src/sys.rs).
+libc = "0.2"
+
+[profile.release]
+panic = "unwind" # o Drop dos guardas (ungrab, destruir o clone) precisa rodar num panic

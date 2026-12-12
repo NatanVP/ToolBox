@@ -1,0 +1,724 @@
+# Configuração do ToolBox (gerada por `toolboxd init-config`).
+#
+# Depois de editar: `toolboxd ctl reload` ou "Recarregar configuração" no ícone da bandeja.
+# Uma configuração inválida é recusada e a anterior continua valendo (veja o log).
+# Todas as seções são opcionais; o que faltar usa o valor padrão mostrado aqui.
+
+# Frase ao lado do item em foco no menu radial, dizendo o que ele faz (veja "Menu radial").
+show_descriptions = true
+
+# Intensidade do movimento do menu e da pílula: "sem" (tudo aparece pronto), "sutil", "medio"
+# ou "exagerado". Um tema que declare [motion] intensity vence esta escolha.
+motion_intensity = "medio"
+
+# Movimento contínuo enquanto o menu está aberto (o loop da versão do tema). false = parado.
+motion_loop = true
+# Respeita o fator Reduzir movimento do Plasma; false usa só a intensidade escolhida.
+respect_reduced_motion = true
+
+# Frases prontas (ações `snippets`, que abre a lista, e `snippet`, que cola uma pelo nome).
+# Campos: {data}, {data:aaaa-mm-dd}, {hora}, {clipboard}, {seleção} e {perguntar:rótulo};
+# {{ e }} escrevem chaves. Sem nenhuma frase: snippets = []
+
+[text_ai]
+# true = o Texto com IA mostra antes/depois num cartão junto ao cursor: Enter cola, Ctrl+C copia,
+# R refaz, M pede mais curto e Esc cancela.
+preview = false
+
+[input]
+# Tempo (ms) que separa o clique curto (ação original do botão) do pressionamento longo.
+# Faixa aceita: 120 a 1500.
+long_press_ms = 250
+
+# Mouse a usar, por caminho estável. Comentado = detectar o primeiro mouse com botões laterais.
+# device = "/dev/input/by-id/usb-Exemplo_Mouse-event-mouse"
+
+# Os gestos valem também em tela cheia (jogos, vídeo): o menu abre por cima. Para desligar
+# os gestos em toda janela em tela cheia, use true. Para só alguns programas, excluded_apps.
+disable_in_fullscreen = false
+
+# Aplicativos (app_id / resourceClass do KWin) em que os gestos ficam desligados.
+# Exemplo: excluded_apps = ["steam_app_570", "org.kde.krita"]
+excluded_apps = []
+
+[gamepad]
+# Controle (gamepad): segurar o botão-gatilho abre o menu radial; o analógico (ou o D-pad) aponta,
+# soltar ativa, A confirma e B volta ou cancela. O ToolBox só lê o controle (sem grab): o jogo
+# continua recebendo tudo, e um toque curto no gatilho não faz nada.
+enabled = true
+# Código evdev do gatilho (314 = BTN_SELECT: View/Back/Create/Menos). Em "Configurações > Controle"
+# o botão é gravado apertando-o no controle, porque o código muda conforme o driver.
+trigger = 314
+# Zona morta do analógico, de 0,1 a 0,9 do curso.
+deadzone = 0.35
+# Quanto segurar o gatilho (ms, de 120 a 1500). Sem esta linha vale o `long_press_ms` de [input].
+# long_press_ms = 250
+# Botão que, segurado, abre o seletor de janelas radial (Alt+Tab) no controle; pode ser o Guide
+# (316). O estilo segue o Alt+Tab do mouse (`window_switcher` dos botões); sem ele, Radial.
+# switcher = 316
+
+[buttons]
+# O que o pressionamento longo de cada botão lateral faz:
+#   { type = "radial_menu" }                      abre o menu radial; solte sobre um item
+#   { type = "radial_menu", menu = "frente" }     abre um menu só deste botão ([menus.frente])
+#   { type = "action", action = { type = "keys", combo = "Alt+Tab" } }
+#                                                 aperta um atalho, uma vez por gesto
+#   { type = "action", action = { type = "launch", command = ["konsole"] } }
+#                                                 faz uma ação (qualquer uma das do menu)
+#   { type = "dictation" }                        ditado enquanto o botão estiver pressionado, no
+#                                                 modo dictation.default_mode (`natural`)
+#   { type = "dictation", mode = "profissional" } ditado num modo de IA específico ([dictation])
+#   { type = "dictation", mode = "raw" }          ditado sem IA: o texto do Handy, sem reescrita
+#   { type = "disabled" }                         só a ação original do botão
+#
+# Todo ditado com IA (todos, menos `raw`) passa pela IA. Se ela falhar (sem login, sem rede, prazo esgotado), o texto
+# original é colado assim mesmo e a bandeja mostra o motivo: nada do que você falou se perde.
+#
+# O modo pode mudar por aplicativo com um perfil (o app_id vem do KWin). Exemplo:
+#   [[profiles]]
+#   name = "terminal"
+#   apps = ["org.kde.konsole"]
+#   buttons = { forward = { type = "dictation", mode = "programacao" } }
+#
+# Tema por botão: vence o tema geral no menu e na pílula abertos por esse botão (uma gaveta
+# com `theme` vence o botão). Exemplo: back = { type = "radial_menu", theme = "cyberpunk" }
+back = { type = "radial_menu" }
+forward = { type = "dictation" }
+
+# Exemplo de menu só do botão da frente (com forward = { type = "radial_menu", menu = "frente" }):
+# [[menus.frente.items]]
+# label = "Copiar"
+# icon = "edit-copy"
+# action = { type = "keys", combo = "ctrl+c" }
+
+[handy]
+# Executável do Handy (nome no PATH ou caminho absoluto).
+binary = "handy"
+
+# Modos de ditado com IA. Precisam do hook do Handy instalado (`toolboxd handy-hook install`):
+# o Handy grava e transcreve, o ToolBox reescreve no modo escolhido e o Handy cola.
+#
+# Modos prontos (Smart Dictation, pt-BR):
+#   natural       padrão: o texto que você teria digitado. Pontua de novo pelo sentido (os pontos do
+#                 reconhecimento marcam pausas), resolve autocorreções ("não, pera", "quer dizer"),
+#                 faz lista numerada quando você enumera e parágrafo quando muda de assunto, e
+#                 mantém o seu jeito de falar (mano, tá, pra, a gente). Id antigo: `corrigido`.
+#   clean         conservador: só pontuação, maiúsculas e vícios (né, tipo, hã), sem reorganizar.
+#   profissional  registro de trabalho, sem gírias e sem rebuscar.
+#   conciso       o mesmo texto mais curto, sem perder fatos, números, nomes nem negações.
+#   programacao   preserva comandos, caminhos e símbolos ditos.
+#   topicos       tudo em lista.
+#   prompt        transforma o pedido ditado num prompt claro para outra IA (não responde nada).
+#   raw           sem IA (ids antigos: `plain`, `normal`).
+# Comandos falados em qualquer modo de IA: "nova linha" e "novo parágrafo" (ditos entre pausas).
+# Se a resposta da IA perder uma negação, um número ou um nome, ou vier como resposta de
+# assistente, ela é descartada e o texto original é colado.
+# A IA é a sua assinatura do ChatGPT: entre uma vez com `toolboxd chatgpt login`. O texto
+# ditado vai para a OpenAI pela sua conta; nenhuma chave fica neste arquivo.
+# Sem login (ou com a IA fora do ar), o texto original é colado e a bandeja avisa o motivo.
+#
+[dictation]
+default_provider = "chatgpt"
+# Modo do botão de ditado sem `mode`, do `toolboxd ctl dictate` e do "Ditado" da bandeja.
+default_mode = "natural"
+# Os valores abaixo são os padrões; descomente para mudar.
+# # Terminais (app_id): quebras de linha viram espaço, para um Enter colado não executar nada.
+# # Toda saída do ditado sai sem controles nem sequências de escape e sem quebra de linha no fim.
+# # No modo programacao, o VS Code (e Code OSS, VSCodium) também conta como terminal.
+# terminal_apps = [
+#   "org.kde.konsole", "konsole", "org.kde.yakuake", "yakuake", "kitty", "Alacritty", "foot",
+#   "footclient", "com.mitchellh.ghostty", "ghostty", "org.wezfurlong.wezterm", "wezterm",
+#   "org.gnome.Ptyxis", "ptyxis", "org.gnome.Console", "kgx", "org.gnome.Terminal",
+#   "gnome-terminal-server", "xterm", "com.gexperts.Tilix", "terminator", "xfce4-terminal",
+# ]
+# # Grafia aprovada de nomes e siglas.
+# glossary = ["KDE", "Wayland"]
+
+[dictation.providers.chatgpt]
+kind = "chatgpt"
+# O texto ditado sai da máquina e vai para a OpenAI, pela sua conta ChatGPT. O
+# `toolboxd chatgpt login` explica isso e pede a sua confirmação; o "sim" fica guardado na
+# carteira de senhas (KWallet) junto do login, e o `toolboxd chatgpt logout` o apaga. Sem esse
+# aceite, nada sai do computador e o texto original é colado sem reescrita.
+# Para declarar o aceite aqui em vez do login, use `consent = true`; `consent = false` revoga
+# mesmo com o aceite do login.
+# consent = true
+
+[[dictation.modes]]
+id = "natural"
+label = "Natural"
+provider = "chatgpt"
+
+[[dictation.modes]]
+id = "clean"
+label = "Limpo"
+provider = "chatgpt"
+
+[[dictation.modes]]
+id = "profissional"
+label = "Profissional"
+provider = "chatgpt"
+
+[[dictation.modes]]
+id = "conciso"
+label = "Conciso"
+provider = "chatgpt"
+
+[[dictation.modes]]
+id = "programacao"
+label = "Programação"
+provider = "chatgpt"
+
+[[dictation.modes]]
+id = "topicos"
+label = "Tópicos"
+provider = "chatgpt"
+
+[[dictation.modes]]
+id = "prompt"
+label = "Prompt para IA"
+provider = "chatgpt"
+
+# Modo seu (custom): precisa de `instruction`, que entra no lugar do estilo.
+# [[dictation.modes]]
+# id = "custom"
+# label = "Meu estilo"
+# instruction = "Escreva como mensagem de WhatsApp curta, sem emojis."
+# provider = "chatgpt"
+
+# Histórico de clipboard (Ctrl+C), pelo protocolo ext-data-control do KWin. Ligado por padrão,
+# só na memória: some quando o toolboxd encerra. Nunca entram cópias marcadas como senha pelo
+# gerenciador (dica do KDE), cópias feitas em `exclude_apps`, textos com cara de chave/token
+# (`ignore_secret_patterns`) nem o texto que o ditado cola. A PRIMARY (seleção do mouse) fica
+# de fora. Abrir a janela: item "Área de transferência" do menu, da bandeja ou
+# `toolboxd ctl clip`. Limpar tudo, favoritos inclusive: `toolboxd ctl clip-clear`.
+# Os valores abaixo são os padrões; descomente para mudar.
+#
+# [clipboard]
+# enabled = true
+# # Gravar em ~/.local/share/toolbox/clipboard/ (pasta 0700, arquivos 0600) para sobreviver ao
+# # reinício. Desligado = nada no disco (uma cópia antiga é apagada). Imagens acima de 1 MiB
+# # nunca vão para o disco, só ficam na memória.
+# persist = false
+# # Entradas guardadas e teto de memória, texto + imagens (favoritos não contam para nenhum).
+# max_entries = 200
+# max_total_mib = 64
+# # Teto da soma dos favoritos, em MiB: acima dele, favoritar é recusado.
+# max_favorites_mib = 32
+# # Dias até uma entrada sair (0 = nunca); favoritos não expiram.
+# ttl_days = 30
+# ignore_secret_patterns = true
+# # app_id (KWin) cujas cópias nunca entram; aceita glob simples.
+# exclude_apps = ["org.keepassxc.KeePassXC", "keepassxc", "*bitwarden*", "1password"]
+# # Tema da janela do histórico; vazio segue o tema geral.
+# theme = ""
+
+# Menu radial. Cada item tem `label`, `icon` (nome do tema de ícones ou caminho) opcional e
+# **ou** uma `action` **ou** subitens (`[[menu.items.items]]`). No máximo 8 itens por nível.
+#
+# Com o cursor sobre um item, aparece ao lado dele uma frase sobre o que ele faz. Cada ação tem
+# uma descrição padrão; para trocar, use `description = "..."` no item (até 160 caracteres;
+# vazio volta à padrão). Para esconder as descrições: `show_descriptions = false`, no topo.
+#
+# Uma gaveta (item com subitens) pode ter `theme = "cyberpunk"`: vale para ela e para as
+# subgavetas sem tema próprio, e vence o tema do botão e o geral. Um item pode ter
+# `highlight = { color = "#e5484d", shape = "circle" }` (cor e/ou forma), que muda só ele.
+# Gavetas podem ter quantos níveis quiser; o limite de 8 itens vale para cada nível.
+#
+# Ações:
+#   { type = "launch", command = ["programa", "arg1"] }  executa sem shell
+#   { type = "open_url", url = "https://..." }
+#   { type = "open_path", path = "/home/usuario/Documentos" }  caminho absoluto (sem `~`)
+#   { type = "keys", combo = "ctrl+shift+t" }
+#   { type = "dictation", mode = "natural" }     (ou outro modo de IA de [dictation]; `raw` =
+#                                                sem IA, o texto do Handy como veio)
+#   { type = "dictation_cancel" }
+#   { type = "clipboard_history" }           janela do histórico de clipboard (também pela
+#                                            bandeja e por `toolboxd ctl clip`)
+#
+# Ferramentas da Fase 3 (agem sobre o texto selecionado ou sobre arquivos copiados no Dolphin):
+#   { type = "text_ai", op = "corrigir" }    IA no texto selecionado: corrigir, traduzir,
+#                                            traduzir_en, traduzir_pt, resumir, formal, informal,
+#                                            mais_curto, ou custom com instruction = "..."
+#   { type = "ask_ai" }                      Pedir à IA: você digita o pedido sobre o texto
+#                                            selecionado (ou copiado) e o resultado é copiado
+#   { type = "transform", op = "upper" }     sem IA: upper, lower, title, camel_case,
+#                                            pascal_case, snake_case, kebab_case, constant_case,
+#                                            sort_lines, sort_lines_desc, dedupe_lines,
+#                                            reverse_lines, remove_empty_lines, count,
+#                                            json_format, json_minify, yaml_to_json, json_to_yaml,
+#                                            base64_encode, base64_decode, url_encode, url_decode,
+#                                            sha256, sha1, md5, unix_to_date, unix_to_text,
+#                                            date_to_unix, now_unix, now_iso, uuid, qr_code,
+#                                            password (com length = 20 opcional)
+#   { type = "studio" }                      abre o Estúdio com o texto selecionado; opcional:
+#                                            open = { kind = "category", category = "text" }
+#                                            (text|dev|data), { kind = "set", name = "..." },
+#                                            { kind = "recipe", name = "..." }, e
+#                                            tool = "text.clean" (ferramenta inicial)
+#   { type = "image_tool", op = "convert", format = "png" }   imagens copiadas: convert
+#                                            (png|jpeg|webp), compress (quality 1–100, gera JPEG),
+#                                            resize (percent ou max_width), strip_metadata
+#   { type = "pdf_tool", op = "merge" }      PDFs copiados: merge, split, rotate
+#   { type = "screenshot", region = true }   captura pelo Spectacle (--new-instance: a mesma
+#                                            seleção do Meta+Shift+S; region = false: tela cheia),
+#                                            que copia/salva/anota como configurado nele.
+#                                            Sem o Spectacle, usa o portal e salva na
+#                                            pasta de imagens (XDG_PICTURES_DIR) ou em
+#                                            directory = "/caminho/absoluto"
+#                                            (directory só vale no portal)
+#   { type = "pick_color", format = "hex" }  conta-gotas: hex, rgb ou hsl no clipboard
+#   { type = "ocr", language = "auto" }      copia o texto de um recorte da tela (Tesseract, se
+#                                            instalado). Sem Tesseract, o recorte só vai ao
+#                                            ChatGPT com cloud_consent = true nesta ação, e nunca
+#                                            com consent = false em [dictation.providers.chatgpt]
+#   { type = "paste_as", format = "plain_text" }   cola o texto do clipboard convertido,
+#                                                  restaurando o anterior: plain_text, one_line,
+#                                                  quote ou markdown_table
+#   { type = "media", op = "play_pause" }          controla mídia via MPRIS (e volume do sistema
+#                                                  ou do player): play_pause, next, previous,
+#                                                  volume_up ou volume_down
+#
+# Exemplo de submenu:
+#   [[menu.items]]
+#   label = "Mais"
+#   icon = "view-more"
+#   [[menu.items.items]]
+#   label = "Calculadora"
+#   action = { type = "launch", command = ["kcalc"] }
+#
+# Exemplo de gaveta "Colar como…":
+#   [[menu.items]]
+#   label = "Colar como"
+#   icon = "edit-paste"
+#   [[menu.items.items]]
+#   label = "Texto puro"
+#   icon = "edit-paste"
+#   action = { type = "paste_as", format = "plain_text" }
+#   [[menu.items.items]]
+#   label = "Uma linha"
+#   icon = "edit-paste"
+#   action = { type = "paste_as", format = "one_line" }
+#   [[menu.items.items]]
+#   label = "Citação"
+#   icon = "format-text-blockquote"
+#   action = { type = "paste_as", format = "quote" }
+#   [[menu.items.items]]
+#   label = "Tabela Markdown"
+#   icon = "view-grid"
+#   action = { type = "paste_as", format = "markdown_table" }
+#
+# Exemplo de gaveta "Mídia":
+#   [[menu.items]]
+#   label = "Mídia"
+#   icon = "media-playback-start"
+#   [[menu.items.items]]
+#   label = "Tocar ou pausar"
+#   icon = "media-playback-start"
+#   action = { type = "media", op = "play_pause" }
+#   [[menu.items.items]]
+#   label = "Próxima faixa"
+#   icon = "media-skip-forward"
+#   action = { type = "media", op = "next" }
+#   [[menu.items.items]]
+#   label = "Faixa anterior"
+#   icon = "media-skip-backward"
+#   action = { type = "media", op = "previous" }
+#   [[menu.items.items]]
+#   label = "Aumentar volume"
+#   icon = "audio-volume-high"
+#   action = { type = "media", op = "volume_up" }
+#   [[menu.items.items]]
+#   label = "Diminuir volume"
+#   icon = "audio-volume-low"
+#   action = { type = "media", op = "volume_down" }
+
+# Ditado: "Com IA" reescreve no modo padrão (`natural`); "Sem IA" cola o texto do Handy como
+# veio, sem reescrita e sem nada sair do computador. Escolher um item começa a gravar (modo
+# alternância). Para concluir: um clique curto em voltar ou avançar (o clique não chega ao app,
+# a página não volta), segurar voltar ou avançar, o mesmo item de novo, a bandeja ou
+# `toolboxd ctl dictate-stop`. Cancelar sem colar: bandeja ou `toolboxd ctl dictate-cancel`.
+#
+# Para escolher o modo de IA no menu, troque "Com IA" por um submenu (máximo de 8 itens):
+#   [[menu.items.items]]
+#   label = "Com IA"
+#   icon = "tools-check-spelling"
+#   [[menu.items.items.items]]
+#   label = "Profissional"
+#   icon = "mail-message-new"
+#   action = { type = "dictation", mode = "profissional" }
+#   (… um item por modo: natural, clean, profissional, conciso, programacao, topicos, prompt)
+[[menu.items]]
+label = "Ditado"
+icon = "audio-input-microphone"
+
+[[menu.items.items]]
+label = "Com IA"
+icon = "tools-check-spelling"
+action = { type = "dictation", mode = "natural" }
+
+[[menu.items.items]]
+label = "Sem IA"
+icon = "text-plain"
+action = { type = "dictation", mode = "raw" }
+
+[[menu.items]]
+label = "Editar"
+icon = "edit-entry"
+
+[[menu.items.items]]
+label = "Copiar"
+icon = "edit-copy"
+action = { type = "keys", combo = "ctrl+c" }
+
+[[menu.items.items]]
+label = "Colar"
+icon = "edit-paste"
+action = { type = "keys", combo = "ctrl+v" }
+
+[[menu.items.items]]
+label = "Excluir"
+icon = "edit-delete"
+action = { type = "keys", combo = "delete" }
+
+[[menu.items]]
+label = "Área de transferência"
+icon = "klipper"
+action = { type = "clipboard_history" }
+
+[[menu.items]]
+label = "Texto com IA"
+icon = "tools-wizard"
+
+[[menu.items.items]]
+label = "Corrigir"
+icon = "tools-check-spelling"
+action = { type = "text_ai", op = "corrigir" }
+
+[[menu.items.items]]
+label = "Traduzir"
+icon = "preferences-desktop-locale"
+action = { type = "text_ai", op = "traduzir" }
+
+[[menu.items.items]]
+label = "Resumir"
+icon = "view-list-text"
+action = { type = "text_ai", op = "resumir" }
+
+[[menu.items.items]]
+label = "Mais formal"
+icon = "mail-message-new"
+action = { type = "text_ai", op = "formal" }
+
+[[menu.items.items]]
+label = "Mais informal"
+icon = "face-smile"
+action = { type = "text_ai", op = "informal" }
+
+[[menu.items.items]]
+label = "Mais curto"
+icon = "format-text-strikethrough"
+action = { type = "text_ai", op = "mais_curto" }
+
+[[menu.items.items]]
+label = "Pedir à IA"
+icon = "tools-wizard"
+action = { type = "ask_ai" }
+
+[[menu.items]]
+label = "Ferramentas de texto"
+icon = "format-text-code"
+
+[[menu.items.items]]
+label = "Caixa"
+icon = "format-text-uppercase"
+
+[[menu.items.items.items]]
+label = "MAIÚSCULAS"
+icon = "format-text-uppercase"
+action = { type = "transform", op = "upper" }
+
+[[menu.items.items.items]]
+label = "minúsculas"
+icon = "format-text-lowercase"
+action = { type = "transform", op = "lower" }
+
+[[menu.items.items.items]]
+label = "Título"
+icon = "format-text-capitalize"
+action = { type = "transform", op = "title" }
+
+[[menu.items.items.items]]
+label = "camelCase"
+icon = "code-variable"
+action = { type = "transform", op = "camel_case" }
+
+[[menu.items.items.items]]
+label = "PascalCase"
+icon = "code-class"
+action = { type = "transform", op = "pascal_case" }
+
+[[menu.items.items.items]]
+label = "snake_case"
+icon = "code-variable"
+action = { type = "transform", op = "snake_case" }
+
+[[menu.items.items.items]]
+label = "kebab-case"
+icon = "code-variable"
+action = { type = "transform", op = "kebab_case" }
+
+[[menu.items.items.items]]
+label = "CONSTANT_CASE"
+icon = "code-variable"
+action = { type = "transform", op = "constant_case" }
+
+[[menu.items.items]]
+label = "Linhas"
+icon = "view-list-text"
+
+[[menu.items.items.items]]
+label = "Ordenar A→Z"
+icon = "view-sort-ascending"
+action = { type = "transform", op = "sort_lines" }
+
+[[menu.items.items.items]]
+label = "Ordenar Z→A"
+icon = "view-sort-descending"
+action = { type = "transform", op = "sort_lines_desc" }
+
+[[menu.items.items.items]]
+label = "Remover repetidas"
+icon = "edit-delete"
+action = { type = "transform", op = "dedupe_lines" }
+
+[[menu.items.items.items]]
+label = "Inverter"
+icon = "object-flip-vertical"
+action = { type = "transform", op = "reverse_lines" }
+
+[[menu.items.items.items]]
+label = "Remover vazias"
+icon = "edit-clear"
+action = { type = "transform", op = "remove_empty_lines" }
+
+[[menu.items.items.items]]
+label = "Contar"
+icon = "accessories-calculator"
+action = { type = "transform", op = "count" }
+
+[[menu.items.items]]
+label = "JSON e YAML"
+icon = "code-context"
+
+[[menu.items.items.items]]
+label = "Formatar JSON"
+icon = "format-indent-more"
+action = { type = "transform", op = "json_format" }
+
+[[menu.items.items.items]]
+label = "Minificar JSON"
+icon = "format-indent-less"
+action = { type = "transform", op = "json_minify" }
+
+[[menu.items.items.items]]
+label = "YAML → JSON"
+icon = "document-export"
+action = { type = "transform", op = "yaml_to_json" }
+
+[[menu.items.items.items]]
+label = "JSON → YAML"
+icon = "document-import"
+action = { type = "transform", op = "json_to_yaml" }
+
+[[menu.items.items]]
+label = "Codificar"
+icon = "document-encrypt"
+
+[[menu.items.items.items]]
+label = "Base64"
+icon = "binario"
+action = { type = "transform", op = "base64_encode" }
+
+[[menu.items.items.items]]
+label = "De Base64"
+icon = "text-plain"
+action = { type = "transform", op = "base64_decode" }
+
+[[menu.items.items.items]]
+label = "URL"
+icon = "insert-link"
+action = { type = "transform", op = "url_encode" }
+
+[[menu.items.items.items]]
+label = "De URL"
+icon = "remove-link"
+action = { type = "transform", op = "url_decode" }
+
+[[menu.items.items.items]]
+label = "SHA-256"
+icon = "hash"
+action = { type = "transform", op = "sha256" }
+
+[[menu.items.items.items]]
+label = "SHA-1"
+icon = "hash"
+action = { type = "transform", op = "sha1" }
+
+[[menu.items.items.items]]
+label = "MD5"
+icon = "hash"
+action = { type = "transform", op = "md5" }
+
+[[menu.items.items]]
+label = "Datas"
+icon = "view-calendar"
+
+[[menu.items.items.items]]
+label = "Unix → data"
+icon = "view-calendar"
+action = { type = "transform", op = "unix_to_date" }
+
+[[menu.items.items.items]]
+label = "Unix → texto"
+icon = "text-plain"
+action = { type = "transform", op = "unix_to_text" }
+
+[[menu.items.items.items]]
+label = "Data → Unix"
+icon = "hash"
+action = { type = "transform", op = "date_to_unix" }
+
+[[menu.items.items.items]]
+label = "Agora (Unix)"
+icon = "chronometer"
+action = { type = "transform", op = "now_unix" }
+
+[[menu.items.items.items]]
+label = "Agora (ISO)"
+icon = "clock"
+action = { type = "transform", op = "now_iso" }
+
+[[menu.items.items]]
+label = "Gerar"
+icon = "list-add"
+
+[[menu.items.items.items]]
+label = "UUID"
+icon = "list-add"
+action = { type = "transform", op = "uuid" }
+
+[[menu.items.items.items]]
+label = "Senha"
+icon = "dialog-password"
+action = { type = "transform", op = "password" }
+
+[[menu.items.items.items]]
+label = "QR code"
+icon = "view-barcode-qr"
+action = { type = "transform", op = "qr_code" }
+
+[[menu.items]]
+label = "Imagens"
+icon = "applications-graphics"
+
+[[menu.items.items]]
+label = "Capturar região"
+icon = "transform-crop"
+action = { type = "screenshot", region = true }
+
+[[menu.items.items]]
+label = "Capturar tela"
+icon = "camera-photo"
+action = { type = "screenshot", region = false }
+
+[[menu.items.items]]
+label = "Conta-gotas"
+icon = "color-picker"
+action = { type = "pick_color", format = "hex" }
+
+[[menu.items.items]]
+label = "Copiar texto da tela"
+icon = "edit-select-text"
+action = { type = "ocr", language = "auto" }
+
+[[menu.items.items]]
+label = "Editar imagem copiada"
+icon = "edit-image"
+
+[[menu.items.items.items]]
+label = "Para PNG"
+icon = "image-png"
+action = { type = "image_tool", op = "convert", format = "png" }
+
+[[menu.items.items.items]]
+label = "Para JPEG"
+icon = "image-jpeg"
+action = { type = "image_tool", op = "convert", format = "jpeg" }
+
+[[menu.items.items.items]]
+label = "Para WebP"
+icon = "image-x-generic"
+action = { type = "image_tool", op = "convert", format = "webp" }
+
+[[menu.items.items.items]]
+label = "Comprimir"
+icon = "archive-insert"
+action = { type = "image_tool", op = "compress", quality = 80 }
+
+[[menu.items.items.items]]
+label = "Metade do tamanho"
+icon = "transform-scale"
+action = { type = "image_tool", op = "resize", percent = 50 }
+
+[[menu.items.items.items]]
+label = "Remover metadados"
+icon = "edit-clear"
+action = { type = "image_tool", op = "strip_metadata" }
+
+[[menu.items.items]]
+label = "PDF copiado"
+icon = "application-pdf"
+
+[[menu.items.items.items]]
+label = "Juntar"
+icon = "merge"
+action = { type = "pdf_tool", op = "merge" }
+
+[[menu.items.items.items]]
+label = "Dividir"
+icon = "split"
+action = { type = "pdf_tool", op = "split" }
+
+[[menu.items.items.items]]
+label = "Girar"
+icon = "object-rotate-right"
+action = { type = "pdf_tool", op = "rotate" }
+
+[[menu.items]]
+label = "Apps"
+icon = "applications-other"
+
+[[menu.items.items]]
+label = "Terminal"
+icon = "utilities-terminal"
+action = { type = "launch", command = ["konsole"] }
+
+[[menu.items.items]]
+label = "Arquivos"
+icon = "system-file-manager"
+action = { type = "launch", command = ["dolphin"] }
+
+
+[[menu.items.items]]
+label = "Configurações"
+icon = "preferences-system"
+action = { type = "launch", command = ["toolbox-settings"] }
+
+[[snippets]]
+name = "Data de hoje"
+text = "{data}"
+
+[[snippets]]
+name = "Assinatura"
+text = "Atenciosamente,\n{perguntar:Seu nome}"

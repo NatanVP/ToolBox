@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ToolBox — Estúdio
+Comment=Ferramentas de texto, dev e dados
+Icon=toolbox
+Exec="@BINDIR@/toolbox-studio"
+Categories=Utility;
+Keywords=estúdio;texto;json;csv;

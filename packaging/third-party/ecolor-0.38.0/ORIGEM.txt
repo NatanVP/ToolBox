@@ -1,0 +1,3 @@
+Avisos originais que a crate ecolor-0.38.0 não publica no crates.io, copiados sem mudança de
+https://github.com/emilk/egui no commit 21a8dcf42b84f2e8cbdcfd8b2b414488535d0d67
+(o do .cargo_vcs_info.json da crate publicada).

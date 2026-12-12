@@ -1,0 +1,158 @@
+# Fósforo (canvas 08): terminal de fósforo verde, itens como linhas `[1] ditado`.
+title = "Fósforo"
+
+[palette]
+background = "#050a06"
+surface = "#050a06"
+text = "#3dff7a"
+muted = "#3dff7a99"
+accent = "#3dff7a"
+accent_text = "#050a06"
+border = "#3dff7a"
+
+[font]
+family = "ToolBox Terminal"
+weight = 400
+size = 13.0
+
+[backdrop]
+pattern = "scanlines"
+pattern_color = "#3dff7a0d"
+
+[ring]
+style = "ring"
+color = "#3dff7a59"
+width = 1.0
+dash = [1.0, 6.0]
+focus = "transparent"
+
+[item]
+shape = "none"
+size = 30.0
+fill = "transparent"
+border = "transparent"
+tint_icons = true
+icon = "@text"
+
+[item_focus]
+fill = "@accent"
+icon = "@accent_text"
+
+[label]
+content = "numbered_name"
+position = "inside"
+case = "lower"
+color = "@text"
+focus_color = "@accent_text"
+size = 13.0
+
+[center]
+shape = "square"
+fill = "@background"
+border = "@border"
+border_width = 1.0
+text = "@text"
+size = 12.0
+
+[pill]
+fill = "@background"
+border = "@border"
+border_width = 1.0
+radius = 0.0
+text = "@text"
+size = 13.0
+accent = "@accent"
+track = "#3dff7a33"
+indicator = "progress"
+
+[recording]
+fill = "@background"
+bars = "@accent"
+
+[notice]
+fill = "@background"
+text = "#ffcc33"
+accent = "#ffcc33"
+
+[info]
+fill = "@background"
+text = "@text"
+accent = "@accent"
+
+[window]
+background = "@background"
+border = "@border"
+field = "#0b170d"
+text = "@text"
+dim = "@muted"
+highlight = "#1f7a3c"
+star = "@accent"
+radius = 0.0
+opacity = 1.0
+ok = "#3dff7a"
+danger = "#ff5a4f"
+
+[animation]
+open = "type"
+duration_ms = 40
+stagger_ms = 110
+
+# Tratamento dos ícones conforme o canvas aprovado.
+[icons]
+style = "pixel"
+stroke_width = 2.2
+grid = 14
+glow = { color = "#3dff7acc", radius = 3.0 }
+
+# Quatro versões do canvas aprovado (anim.py, V), na ordem A–D.
+[motion]
+pack = "d"
+
+[[motion.variant]]
+name = "Digitação"
+open = "type"
+close = "typeout"
+focus = "blink"
+select = "flash"
+burst = false
+loop = "scanlines"
+pill = "type"
+bars = "blocks"
+duration_ms = 40
+stagger_ms = 110
+
+[[motion.variant]]
+name = "Ligar o CRT"
+open = "crt"
+close = "crtoff"
+focus = "flicker"
+select = "flash"
+burst = false
+loop = "roll"
+pill = "type"
+bars = "blocks"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Varredura"
+open = "scan"
+close = "wipeup"
+focus = "blink"
+select = "invert"
+burst = false
+loop = "scanlines"
+pill = "type"
+bars = "blocks"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Chuva"
+open = "rain"
+close = "rainout"
+focus = "flicker"
+select = "flash"
+burst = false
+loop = "rain"
+pill = "type"
+bars = "blocks"
+duration_ms = 300

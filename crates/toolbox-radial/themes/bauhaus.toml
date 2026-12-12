@@ -1,0 +1,155 @@
+# Bauhaus (canvas 11): formas primárias em vermelho, azul e amarelo sobre uma cruz preta.
+title = "Bauhaus"
+
+[palette]
+background = "#f1ece2"
+surface = "#f1ece2"
+text = "#141414"
+muted = "#1d3557"
+accent = "#f4a300"
+accent_text = "#141414"
+border = "#141414"
+
+[font]
+family = "Jost"
+weight = 700
+size = 13.0
+
+[ring]
+style = "cross"
+color = "@border"
+width = 4.0
+focus = "transparent"
+
+[item]
+# Círculo, quadrado, arco e o "D" deitado, alternando como no canvas.
+shape = ["circle", "square", "arch", "arch_right"]
+size = 62.0
+fill = ["#e63946", "#1d3557", "#f4a300", "#1d3557", "#e63946", "#f4a300", "#1d3557", "#e63946"]
+border = "transparent"
+tint_icons = true
+icon = "#ffffff"
+icon_size = 24.0
+
+[item_focus]
+fill = "@text"
+border = ["#e63946", "#1d3557", "#f4a300", "#1d3557", "#e63946", "#f4a300", "#1d3557", "#e63946"]
+border_width = 4.0
+icon = "#ffffff"
+# 78 px em foco contra 62 px em repouso.
+scale = 1.26
+
+[label]
+content = "none"
+case = "upper"
+color = "@text"
+focus_color = "@text"
+
+[center]
+shape = "circle"
+fill = "@accent"
+border = "transparent"
+text = "@text"
+size = 17.0
+
+[pill]
+fill = "#1d3557"
+border = "transparent"
+radius = 0.0
+text = "@background"
+size = 13.0
+accent = "#e63946"
+track = "#f1ece233"
+indicator = "dot"
+
+[recording]
+fill = "#1d3557"
+bars = "@background"
+
+[notice]
+fill = "#e63946"
+text = "@background"
+accent = "@accent"
+
+[info]
+fill = "#1d3557"
+text = "@background"
+accent = "@accent"
+
+[window]
+background = "@background"
+border = "@border"
+field = "#ffffff"
+text = "@text"
+dim = "#1d3557"
+highlight = "#e63946"
+star = "@accent"
+radius = 0.0
+border_width = 3.0
+opacity = 1.0
+shadow = { color = "#141414", x = 6.0, y = 6.0 }
+ok = "#1f7a3a"
+danger = "#e63946"
+
+[animation]
+open = "spin"
+duration_ms = 360
+stagger_ms = 0
+
+# Tratamento dos ícones conforme o canvas aprovado.
+[icons]
+stroke_width = 2.6
+cap = "square"
+
+# Quatro versões do canvas aprovado (anim.py, V), na ordem A–D.
+[motion]
+pack = "a"
+
+[[motion.variant]]
+name = "Giro"
+open = "spin"
+close = "spinout"
+focus = "grow"
+select = "press"
+burst = false
+loop = "rotsq"
+pill = "slide"
+bars = "bars"
+duration_ms = 360
+stagger_ms = 0
+
+[[motion.variant]]
+name = "Eixos"
+open = "axis"
+close = "axisout"
+focus = "tilt"
+select = "press"
+burst = true
+loop = "axislines"
+pill = "slide"
+bars = "bars"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Quarto de volta"
+open = "rot90"
+close = "rot90out"
+focus = "grow"
+select = "spin360"
+burst = false
+loop = "rotsq"
+pill = "pop"
+bars = "blocks"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Cortina de cor"
+open = "wipe"
+close = "wipeout"
+focus = "lift"
+select = "press"
+burst = false
+loop = "colorblock"
+pill = "slide"
+bars = "bars"
+duration_ms = 300

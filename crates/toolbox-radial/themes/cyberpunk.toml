@@ -1,0 +1,164 @@
+# Cyberpunk (canvas 24): HUD amarelo e ciano, cantos cortados, anéis tracejados e tremida.
+title = "Cyberpunk"
+
+[palette]
+background = "#0a0a0f"
+surface = "#1a1a22"
+text = "#fcee0a"
+muted = "#6a6a80"
+accent = "#fcee0a"
+accent_text = "#0a0a0f"
+border = "#00f0ff"
+
+[font]
+family = "Rajdhani"
+weight = 700
+size = 14.0
+
+[ring]
+style = "ring"
+color = "@accent"
+width = 1.0
+# Dois anéis, 33 px para fora e para dentro dos itens (48 px no canvas, na escala do menu):
+# o externo amarelo em traço-ponto, o interno ciano pontilhado.
+inner_color = "@border"
+dash = [40.0, 8.0, 4.0, 8.0]
+inner_dash = [2.0, 6.0]
+offset = 33.0
+# Setor em foco entre os dois anéis, amarelo a 12 %.
+focus = "#fcee0a1f"
+
+[item]
+shape = "cut_corners"
+size = 60.0
+radius = 10.0
+fill = "@surface"
+border = "transparent"
+tint_icons = true
+icon = "@border"
+icon_size = 24.0
+
+[item_focus]
+fill = "@accent"
+icon = "@accent_text"
+
+[label]
+content = "name"
+position = "below"
+case = "upper"
+color = "@muted"
+focus_color = "@accent"
+size = 12.0
+
+[center]
+shape = "cut_corners"
+fill = "@accent"
+border = "transparent"
+text = "@accent_text"
+size = 18.0
+
+[pill]
+fill = "@surface"
+# Só a faixa magenta à esquerda, como no canvas.
+border = "#ff2a6d"
+border_width = 4.0
+border_sides = "left"
+radius = 0.0
+text = "@text"
+size = 14.0
+accent = "@accent"
+track = "#fcee0a26"
+indicator = "wave"
+
+[recording]
+fill = "@surface"
+bars = "@accent"
+
+[notice]
+fill = "@surface"
+text = "#ff2a6d"
+accent = "#ff2a6d"
+
+[info]
+fill = "@surface"
+text = "@text"
+accent = "@border"
+
+[window]
+background = "@background"
+border = "@border"
+field = "@surface"
+text = "@text"
+dim = "@muted"
+highlight = "#ff2a6d"
+star = "@accent"
+radius = 0.0
+border_width = 2.0
+opacity = 1.0
+shadow = { color = "#ff2a6d", x = 4.0, y = 4.0 }
+ok = "#00f0ff"
+danger = "#ff2a6d"
+
+[animation]
+open = "glitch"
+duration_ms = 260
+stagger_ms = 35
+
+# Tratamento dos ícones conforme o canvas aprovado.
+[icons]
+stroke_width = 1.6
+cap = "square"
+chromatic = { color = "#ff2a6d", x = 1.5, y = 0.0 }
+
+# Quatro versões do canvas aprovado (anim.py, V), na ordem A–D.
+[motion]
+pack = "a"
+
+[[motion.variant]]
+name = "Falha"
+open = "glitch"
+close = "glitchout"
+focus = "rgbjit"
+select = "flash"
+burst = false
+loop = "glitchbars"
+pill = "glitch"
+bars = "wave"
+duration_ms = 260
+stagger_ms = 35
+
+[[motion.variant]]
+name = "Varredura holográfica"
+open = "holo"
+close = "wipeup"
+focus = "glow"
+select = "flash"
+burst = true
+loop = "roll"
+pill = "glitch"
+bars = "wave"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Separação RGB"
+open = "rgb"
+close = "rgbout"
+focus = "rgbjit"
+select = "flash"
+burst = false
+loop = "rgbsplit"
+pill = "glitch"
+bars = "bars"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Decodificar"
+open = "decrypt"
+close = "decryptout"
+focus = "flicker"
+select = "invert"
+burst = false
+loop = "ticker"
+pill = "type"
+bars = "blocks"
+duration_ms = 300

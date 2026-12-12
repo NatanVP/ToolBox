@@ -1,0 +1,7 @@
+# Modelo de .gitignore do ToolBox para Windows. Escrito para o projeto (MIT OR Apache-2.0).
+# As linhas com # não vão para o resultado.
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk

@@ -1,0 +1,3 @@
+Avisos originais que a crate gl_generator-0.14.0 não publica no crates.io, copiados sem mudança de
+https://github.com/brendanzab/gl-rs no commit ea503e8d5fb6d73c6030e6191ce738cd3bf3433e
+(o do .cargo_vcs_info.json da crate publicada).

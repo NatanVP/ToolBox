@@ -1,0 +1,3 @@
+Avisos originais que a crate accesskit_consumer-0.39.2 não publica no crates.io, copiados sem mudança de
+https://github.com/AccessKit/accesskit no commit f3026222559c7f5f46d8f25cb7404de68eb149f0
+(o do .cargo_vcs_info.json da crate publicada).

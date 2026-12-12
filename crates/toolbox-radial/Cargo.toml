@@ -1,0 +1,19 @@
+[package]
+name = "toolbox-radial"
+description = "Geometria, seleção por direção e desenho (tiny-skia) do menu radial; portável."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# O modelo de tema (`Theme`, catálogo e herança) que o desenho segue; núcleo portável, sem SO.
+toolbox-core.workspace = true
+# Rasteriza o anel na CPU, sem backend gráfico ou SO.
+tiny-skia.workspace = true
+# Rasteriza rótulos com o subconjunto OFL embutido; sem configuração de fontes do SO.
+fontdue = { version = "0.9", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

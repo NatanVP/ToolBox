@@ -1,0 +1,17 @@
+# Modelo de .gitignore do ToolBox para Python. Escrito para o projeto (MIT OR Apache-2.0).
+# As linhas com # não vão para o resultado.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/

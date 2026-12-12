@@ -1,0 +1,34 @@
+# Medidas da Fase 4, Task 5 — 2026-12-03, KDE Plasma 6.8 Wayland, RX 6600 (Mesa 26.3.1), Ryzen 5 5500
+# measure.py (RSS/PSS/CPU, DISPLAY removido)
+binário: settings-egui/target/release/toolbox-settings-egui-spike (11.22 MiB)  WAYLAND_DISPLAY=<socket da sessão>  DISPLAY removido
+exec 1: rc=0 quadros=[('1', '159.5'), ('2', '195.2')] prévia=['2.62'] ms RSS pico=90.4 MiB ocioso=90.4 MiB PSS=83.7 MiB CPU ociosa 1,5–3,5 s=0.00% sockets=3
+exec 2: rc=0 quadros=[('1', '43.3'), ('2', '62.5')] prévia=['2.23'] ms RSS pico=90.7 MiB ocioso=90.7 MiB PSS=84.1 MiB CPU ociosa 1,5–3,5 s=0.00% sockets=3
+exec 3: rc=0 quadros=[('1', '43.4'), ('2', '67.5')] prévia=['2.18'] ms RSS pico=90.6 MiB ocioso=90.6 MiB PSS=84.0 MiB CPU ociosa 1,5–3,5 s=0.00% sockets=3
+exec 4: rc=0 quadros=[('1', '43.6'), ('2', '60.0')] prévia=['2.11'] ms RSS pico=90.7 MiB ocioso=90.7 MiB PSS=84.1 MiB CPU ociosa 1,5–3,5 s=0.00% sockets=3
+exec 5: rc=0 quadros=[('1', '40.9'), ('2', '57.7')] prévia=['2.09'] ms RSS pico=90.7 MiB ocioso=90.7 MiB PSS=84.2 MiB CPU ociosa 1,5–3,5 s=0.00% sockets=3
+binário: settings-iced/target/release/toolbox-settings-iced-spike (6.01 MiB)  WAYLAND_DISPLAY=<socket da sessão>  DISPLAY removido
+exec 1: rc=0 quadros=[('1', '6.9')] prévia=['1.99'] ms RSS pico=15.1 MiB ocioso=15.1 MiB PSS=11.1 MiB CPU ociosa 1,5–3,5 s=0.00% sockets=2
+exec 2: rc=0 quadros=[('1', '9.3')] prévia=['2.08'] ms RSS pico=15.1 MiB ocioso=15.1 MiB PSS=11.1 MiB CPU ociosa 1,5–3,5 s=0.00% sockets=2
+exec 3: rc=0 quadros=[('1', '8.0')] prévia=['2.23'] ms RSS pico=15.1 MiB ocioso=15.1 MiB PSS=11.1 MiB CPU ociosa 1,5–3,5 s=0.00% sockets=2
+exec 4: rc=0 quadros=[('1', '7.6')] prévia=['2.00'] ms RSS pico=15.1 MiB ocioso=15.1 MiB PSS=11.1 MiB CPU ociosa 1,5–3,5 s=0.00% sockets=2
+exec 5: rc=0 quadros=[('1', '8.9')] prévia=['2.04'] ms RSS pico=15.0 MiB ocioso=15.0 MiB PSS=11.1 MiB CPU ociosa 1,5–3,5 s=0.00% sockets=2
+
+# first_commit.py (exec -> primeiro wl_surface.attach+commit)
+settings-egui/target/release/toolbox-settings-egui-spike
+exec 1: conexão Wayland 2.1 ms, primeiro quadro entregue 55.9 ms após o exec
+exec 2: conexão Wayland 2.6 ms, primeiro quadro entregue 57.4 ms após o exec
+exec 3: conexão Wayland 2.1 ms, primeiro quadro entregue 56.0 ms após o exec
+exec 4: conexão Wayland 2.8 ms, primeiro quadro entregue 56.2 ms após o exec
+exec 5: conexão Wayland 2.7 ms, primeiro quadro entregue 57.9 ms após o exec
+exec 6: conexão Wayland 2.6 ms, primeiro quadro entregue 57.9 ms após o exec
+exec 7: conexão Wayland 2.3 ms, primeiro quadro entregue 54.6 ms após o exec
+mediana 56.2 ms (min 54.6, máx 57.9)
+settings-iced/target/release/toolbox-settings-iced-spike
+exec 1: conexão Wayland 2.3 ms, primeiro quadro entregue 37.9 ms após o exec
+exec 2: conexão Wayland 3.0 ms, primeiro quadro entregue 42.8 ms após o exec
+exec 3: conexão Wayland 2.3 ms, primeiro quadro entregue 41.4 ms após o exec
+exec 4: conexão Wayland 2.6 ms, primeiro quadro entregue 39.6 ms após o exec
+exec 5: conexão Wayland 2.4 ms, primeiro quadro entregue 41.3 ms após o exec
+exec 6: conexão Wayland 3.1 ms, primeiro quadro entregue 39.4 ms após o exec
+exec 7: conexão Wayland 2.3 ms, primeiro quadro entregue 39.4 ms após o exec
+mediana 39.6 ms (min 37.9, máx 42.8)

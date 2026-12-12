@@ -1,0 +1,159 @@
+# Pixel (canvas 16): arcade 8-bit, blocos com borda em degraus e anel de pontos quadrados.
+title = "Pixel"
+
+[palette]
+background = "#10101a"
+surface = "#2d2d4a"
+text = "#ffffff"
+muted = "#5a5a8a"
+accent = "#ffcc00"
+accent_text = "#10101a"
+border = "#5a5a8a"
+
+[font]
+family = "ToolBox Arcade"
+weight = 400
+size = 10.0
+
+[ring]
+style = "dots"
+color = "@surface"
+width = 6.0
+focus = "transparent"
+
+[item]
+shape = "pixel"
+size = 60.0
+fill = "@surface"
+border = "@border"
+border_width = 4.0
+tint_icons = true
+icon = "#c2c3f0"
+icon_size = 24.0
+
+[item_focus]
+fill = "@accent"
+border = "#ff004d"
+border_width = 4.0
+icon = "@accent_text"
+shadow = { color = "#000000", x = 8.0, y = 8.0 }
+
+[label]
+content = "none"
+case = "upper"
+color = "@text"
+focus_color = "@accent"
+size = 10.0
+
+[center]
+shape = "square"
+fill = "#000000"
+border = "@text"
+border_width = 4.0
+text = "@text"
+size = 10.0
+
+[pill]
+fill = "#000000"
+border = "@accent"
+border_width = 4.0
+radius = 0.0
+text = "@accent"
+size = 10.0
+accent = "@accent"
+track = "@surface"
+indicator = "none"
+
+[recording]
+fill = "#000000"
+bars = "@accent"
+
+[notice]
+fill = "#000000"
+text = "#ff004d"
+accent = "#ff004d"
+
+[info]
+fill = "#000000"
+text = "@accent"
+accent = "@accent"
+
+[window]
+background = "@background"
+border = "@border"
+field = "#000000"
+text = "@text"
+dim = "#c2c3f0"
+highlight = "#ff004d"
+star = "@accent"
+radius = 0.0
+border_width = 3.0
+opacity = 1.0
+shadow = { color = "#000000", x = 6.0, y = 6.0 }
+ok = "#00e436"
+danger = "#ff004d"
+
+[animation]
+open = "type"
+duration_ms = 40
+stagger_ms = 110
+
+# Tratamento dos ícones conforme o canvas aprovado.
+[icons]
+style = "pixel"
+stroke_width = 2.2
+grid = 16
+shadow = { color = "#000000", x = 1.0, y = 1.0 }
+
+# Quatro versões do canvas aprovado (anim.py, V), na ordem A–D.
+[motion]
+pack = "d"
+
+[[motion.variant]]
+name = "Digitação 8-bit"
+open = "type"
+close = "pixelout"
+focus = "blink"
+select = "pixelblink"
+burst = false
+loop = "stars"
+pill = "type"
+bars = "blocks"
+duration_ms = 40
+stagger_ms = 110
+
+[[motion.variant]]
+name = "Cresce em pixel"
+open = "pixelgrow"
+close = "pixelout"
+focus = "bounce"
+select = "pixelblink"
+burst = true
+loop = "scanlines"
+pill = "pop"
+bars = "blocks"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Insert coin"
+open = "coin"
+close = "typeout"
+focus = "blink"
+select = "flash"
+burst = false
+loop = "marquee"
+pill = "type"
+bars = "blocks"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Sprites caindo"
+open = "sprite"
+close = "spriteout"
+focus = "bounce"
+select = "squash"
+burst = false
+loop = "stars"
+pill = "drop"
+bars = "blocks"
+duration_ms = 300

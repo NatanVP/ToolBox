@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurações — Temas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Press+Start+2P&amp;display=swap">
+<style>
+body{margin:0;background:#060607}
+a{color:#ff6363}a:hover{color:#ff8a8a}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #ff6363;outline-offset:2px}
+.card:hover .del{opacity:1}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 3px))}}
+input[type=range]{accent-color:#ff6363}
+</style>
+</helmet>
+<div style="width:1280px;height:820px;box-sizing:border-box;background:#060607;padding:14px;font-family:Inter,sans-serif;color:#ededed;font-size:13px">
+<div style="height:100%;display:flex;border:1px solid #2a2a2e;border-radius:14px;overflow:hidden;background:#0f0f11">
+
+<nav style="width:236px;flex-shrink:0;background:#0b0b0d;border-right:1px solid #1f1f23;display:flex;flex-direction:column;padding:14px 10px;gap:4px">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 8px 14px">
+<div style="width:28px;height:28px;border-radius:8px;background:#ff6363;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5"></circle></svg></div>
+<div><div style="font-weight:600;font-size:14px">ToolBox</div><div style="color:#8a8a90;font-size:11px">Configurações</div></div>
+</div>
+<label style="display:flex;align-items:center;gap:8px;background:#161618;border:1px solid #2a2a2e;border-radius:9px;padding:0 10px;height:34px;margin-bottom:10px;color:#9a9aa0">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input placeholder="Buscar ajuste…" aria-label="Buscar ajuste" style="background:none;border:0;outline:0;flex:1;min-width:0;font-size:13px">
+<span style="font-family:'JetBrains Mono';font-size:10px;border:1px solid #2a2a2e;border-radius:5px;padding:1px 5px">Ctrl K</span>
+</label>
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;background:#1f1f23;color:#fff;text-decoration:none;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff6363" stroke-width="2" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"></circle><circle cx="17.5" cy="10.5" r="1.5"></circle><circle cx="8.5" cy="7.5" r="1.5"></circle><circle cx="6.5" cy="12.5" r="1.5"></circle><path d="M12 22a10 10 0 1 1 10-10c0 2.5-2 3-3.5 3H16a2 2 0 0 0-1.4 3.4A2 2 0 0 1 12 22z"></path></svg>Temas<span style="margin-left:auto;width:7px;height:7px;border-radius:50%;background:#ff6363" aria-label="alterações não salvas"></span></a>
+<a href="Menu.dc.html" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:#b4b4ba;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v6M21 12h-6M12 21v-6M3 12h6"></path></svg>Menu</a>
+<a href="Geral.dc.html" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:#b4b4ba;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Animação e geral</a>
+<div style="margin-top:auto;border-top:1px solid #1f1f23;padding:12px 8px 2px;display:flex;flex-direction:column;gap:6px">
+<span style="color:#8a8a90;font-size:11px">Visual desta janela</span>
+<button style="display:flex;align-items:center;gap:8px;height:32px;background:#161618;border:1px solid #2a2a2e;border-radius:8px;padding:0 10px;text-align:left"><span style="width:12px;height:12px;border-radius:3px;background:#ff6363"></span>Paleta de comandos<svg style="margin-left:auto" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9a9aa0" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</nav>
+
+<main style="flex:1;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:12px;padding:18px 24px 14px;border-bottom:1px solid #1f1f23">
+<div><h1 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em">Temas</h1><p style="margin:2px 0 0;color:#9a9aa0">O visual e o movimento do menu radial. Clique num tema para ver ao lado.</p></div>
+<button style="margin-left:auto;height:34px;padding:0 14px;border-radius:9px;background:#161618;border:1px solid #2a2a2e;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Novo tema</button>
+<button style="height:34px;padding:0 14px;border-radius:9px;background:#161618;border:1px solid #2a2a2e">Testar na tela</button>
+</header>
+
+<div style="flex:1;min-height:0;display:flex;gap:20px;padding:18px 24px">
+<section aria-label="Galeria de temas" style="width:330px;flex-shrink:0;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:6px"><button style="height:28px;padding:0 10px;border-radius:7px;background:#1f1f23;border:1px solid #2a2a2e;font-size:12px">Todos 12</button><button style="height:28px;padding:0 10px;border-radius:7px;background:none;border:1px solid transparent;color:#9a9aa0;font-size:12px">Escuros</button><button style="height:28px;padding:0 10px;border-radius:7px;background:none;border:1px solid transparent;color:#9a9aa0;font-size:12px">Claros</button><button style="height:28px;padding:0 10px;border-radius:7px;background:none;border:1px solid transparent;color:#9a9aa0;font-size:12px">Meus 1</button></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="12">
+<div class="card" style="position:relative">
+<button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.cardStyle}}">
+<span style="{{t.thumb}}"><span style="{{t.ring}}"></span><span style="{{t.dot}}"></span></span>
+<span style="display:flex;align-items:center;gap:4px;font-size:11.5px;padding:6px 2px 0;white-space:nowrap;overflow:hidden">{{t.title}}<sc-if value="{{t.mine}}" hint-placeholder-val="{{false}}"><span style="font-size:9px;color:#ff8a8a;border:1px solid #5a2a2c;border-radius:4px;padding:0 3px">seu</span></sc-if></span>
+</button>
+<sc-if value="{{t.mine}}" hint-placeholder-val="{{false}}"><button class="del" onClick="{{askDelete}}" aria-label="Apagar tema Meu Arcade" style="position:absolute;top:5px;right:5px;width:24px;height:24px;border-radius:6px;background:#0f0f11cc;border:1px solid #3a3a3e;display:flex;align-items:center;justify-content:center;opacity:.85"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff8a8d" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{confirming}}" hint-placeholder-val="{{false}}">
+<div role="alertdialog" aria-label="Apagar tema" style="background:#1a1214;border:1px solid #5a2a2c;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<strong style="font-weight:600">Apagar “Meu Arcade”?</strong>
+<span style="color:#c9a9ab;font-size:12px">Gavetas que usam este tema voltam ao tema geral. Dá para desfazer até salvar.</span>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button onClick="{{cancelDelete}}" style="height:30px;padding:0 12px;border-radius:8px;background:#161618;border:1px solid #2a2a2e">Cancelar</button><button onClick="{{cancelDelete}}" style="height:30px;padding:0 12px;border-radius:8px;background:#e5484d;border:0;color:#fff;font-weight:500">Apagar tema</button></div>
+</div>
+</sc-if>
+</section>
+
+<section aria-label="Prévia e ajustes" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:16px">
+<div style="width:300px;flex-shrink:0;display:flex;flex-direction:column;gap:8px">
+<div style="position:relative;width:300px;height:300px;border-radius:12px;overflow:hidden;background:#3b4656;border:1px solid #2a2a2e">
+<div style="position:absolute;left:22px;top:26px;width:190px;height:120px;border-radius:8px;background:#e9ecf1;opacity:.9"></div>
+<div style="position:absolute;left:120px;top:170px;width:160px;height:96px;border-radius:8px;background:#cfd6df;opacity:.85"></div>
+<div style="{{disc}}"></div>
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="14"><span style="{{s.style}}"></span></sc-for>
+<sc-for list="{{pills}}" as="p" hint-placeholder-count="6"><span style="{{p.style}}">{{p.label}}</span></sc-for>
+<span style="position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;background:#ffcc00"></span>
+</div>
+<div style="display:flex;gap:6px"><button style="flex:1;height:30px;border-radius:8px;background:#161618;border:1px solid #2a2a2e;font-size:12px">↻ Abrir</button><button style="flex:1;height:30px;border-radius:8px;background:#161618;border:1px solid #2a2a2e;font-size:12px">Selecionar</button><button style="flex:1;height:30px;border-radius:8px;background:#161618;border:1px solid #2a2a2e;font-size:12px">Fechar</button></div>
+</div>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:600">Fundo do menu</span>
+<div role="radiogroup" aria-label="Fundo do menu" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<sc-for list="{{bgModes}}" as="m" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}" style="{{m.style}}"><span style="{{m.icon}}"></span>{{m.label}}</button>
+</sc-for>
+</div>
+<span style="color:#9a9aa0;font-size:12px">{{bgHint}}</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:12px;background:#161618;border:1px solid #2a2a2e;border-radius:10px;padding:10px 12px">
+<div style="flex:1"><div style="font-weight:500">Animação de fundo</div><div style="color:#9a9aa0;font-size:12px">As estrelas piscando do Arcade. Com “Só pílulas”, elas aparecem direto na tela.</div></div>
+<button role="switch" aria-checked="{{fx}}" aria-label="Animação de fundo" onClick="{{toggleFx}}" style="{{fxTrack}}"><span style="{{fxKnob}}"></span></button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:baseline"><label for="vel" style="font-weight:600">Velocidade</label><span style="margin-left:auto;font-family:'JetBrains Mono';font-size:12px;background:#1f1f23;border-radius:6px;padding:2px 7px">{{speedLabel}}</span></div>
+<input id="vel" type="range" min="0.25" max="1.5" step="0.05" value="{{speed}}" onInput="{{setSpeed}}" style="width:100%">
+<div style="display:flex;justify-content:space-between;color:#8a8a90;font-size:11px"><span>Bem lenta</span><span>Normal (1×)</span><span>Rápida</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-weight:600">Intensidade</span>
+<div style="display:flex;background:#161618;border:1px solid #2a2a2e;border-radius:9px;padding:3px;gap:3px">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="4"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="{{l.style}}">{{l.label}}</button></sc-for>
+</div>
+<span style="color:#8a8a90;font-size:11.5px">Velocidade é o tempo; intensidade é o tamanho do movimento (quanto pula, gira, treme).</span>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:baseline"><span style="font-weight:600">Pacote de animação</span><button style="margin-left:auto;background:none;border:0;color:#ff8a8a;font-size:12px">Personalizar por momento ›</button></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+<sc-for list="{{packs}}" as="k" hint-placeholder-count="4"><button onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="{{k.style}}"><span style="font-family:'Press Start 2P';font-size:11px;color:#ffcc00">{{k.letter}}</span><span style="font-size:12.5px">{{k.name}}</span></button></sc-for>
+</div>
+</div>
+</section>
+</div>
+
+<footer style="display:flex;align-items:center;gap:10px;padding:12px 24px;border-top:1px solid #1f1f23;background:#0c0c0e">
+<span style="width:7px;height:7px;border-radius:50%;background:#ff6363"></span><span style="color:#b4b4ba">3 alterações em Temas</span>
+<button style="margin-left:auto;height:32px;padding:0 12px;border-radius:8px;background:none;border:1px solid #2a2a2e;color:#b4b4ba">Desfazer</button>
+<button style="height:32px;padding:0 16px;border-radius:8px;background:#ff6363;border:0;color:#fff;font-weight:600">Salvar  <span style="font-family:'JetBrains Mono';font-size:10px;opacity:.8">Ctrl S</span></button>
+</footer>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={sel:'pixel',bg:'disco',fx:true,speed:0.6,level:'Médio',pack:'D',confirming:false};}
+  renderVals(){
+    const s=this.state, set=(o)=>this.setState(o);
+    const T=[['toolbox','ToolBox','#0e1116','#1c2330','#4cc2ff'],['jellykit','Jellykit','#fff6fa','#ffffff','#ff8fc7'],['comando','Comando','#0b0b0c','#161618','#ff6363'],['fosforo','Fósforo','#050a06','#0b1a0f','#3dff7a'],['bauhaus','Bauhaus','#f1ece2','#ffffff','#f4a300'],['pixel','Arcade','#10101a','#2d2d4a','#ffcc00'],['memphis','Memphis','#fff4e0','#ffffff','#00c2a8'],['cyber','Cyberpunk','#0a0a0f','#1a1a22','#fcee0a'],['blocos','Blocos','#e8e3d5','#8b8b8b','#f2cd37'],['bege','Bege','#d9d2c0','#e9e3d3','#f08a24'],['noturno','Noturno','#08090a','#141516','#5e6ad2'],['meu','Meu Arcade','#1a0f24','#3a2450','#ff5fd2']];
+    const themes=T.map(([id,title,bg,sf,ac])=>{const on=s.sel===id;return{title,on,mine:id==='meu',pick:()=>set({sel:id}),
+      cardStyle:`width:100%;display:flex;flex-direction:column;align-items:stretch;padding:5px;border-radius:10px;text-align:left;background:${on?'#1f1f23':'#141416'};border:1px solid ${on?'#ff6363':'#26262a'};box-shadow:${on?'0 0 0 3px #ff636322':'none'}`,
+      thumb:`position:relative;display:block;height:62px;border-radius:7px;background:${bg};overflow:hidden`,
+      ring:`position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:5px dotted ${sf==bg?ac:sf}`,
+      dot:`position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:${ac}`}});
+    const dur=(x)=>(x/s.speed).toFixed(2)+'s';
+    const disc= s.bg==='disco'?`position:absolute;inset:14px;border-radius:50%;background:#10101a;box-shadow:0 0 0 2px #5a5a8a`
+      : s.bg==='anel'?`position:absolute;inset:40px;border-radius:50%;background:transparent;border:46px solid #10101aee;box-shadow:0 0 0 2px #5a5a8a, inset 0 0 0 2px #5a5a8a`:`display:none`;
+    const R=110, labels=['Ditado','Captura','Texto IA','Clipboard','Apps','Ajustes'];
+    const pills=labels.map((label,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=150+R*Math.cos(a),y=150+R*Math.sin(a),f=i===0;
+      return{label,style:`position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%);font-family:'Press Start 2P';font-size:7px;padding:7px 8px;white-space:nowrap;background:${f?'#ffcc00':'#2d2d4a'};color:${f?'#10101a':'#fff'};border:2px solid ${f?'#fff':'#5a5a8a'};animation:bob ${dur(1.6)} ease-in-out infinite ${i*0.1}s`}});
+    const starPos=[[40,60],[250,48],[70,230],[230,250],[150,30],[28,150],[272,150],[110,92],[196,206],[96,196],[206,96],[150,268],[60,110],[244,196]];
+    const stars=s.fx?starPos.map(([x,y],i)=>({style:`position:absolute;left:${x}px;top:${y}px;width:${i%3?3:5}px;height:${i%3?3:5}px;background:${i%2?'#ffffff':'#ffcc00'};animation:tw ${dur(1+(i%4)*0.35)} steps(3) infinite ${(i*0.23).toFixed(2)}s`})):[];
+    const M=[['disco','Disco completo','border-radius:50%;background:#2d2d4a;border:2px solid #5a5a8a'],['anel','Anel','border-radius:50%;border:5px solid #2d2d4a;outline:2px solid #5a5a8a'],['pilulas','Só pílulas','border-radius:3px;border:2px dashed #5a5a8a']];
+    const bgModes=M.map(([id,label,ic])=>{const on=s.bg===id;return{label,on,pick:()=>set({bg:id}),icon:`width:18px;height:18px;box-sizing:border-box;${ic}`,
+      style:`display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:9px;font-size:12px;background:${on?'#1f1f23':'#141416'};border:1px solid ${on?'#ff6363':'#2a2a2e'}`}});
+    const hint={disco:'O fundo cobre o menu inteiro, como hoje.',anel:'Só uma rosquinha atrás das pílulas; o centro e a borda ficam transparentes.',pilulas:'Sem fundo: só as pílulas e o ícone central sobre a tela.'}[s.bg];
+    const levels=['Sem','Sutil','Médio','Exagerado'].map(label=>{const on=s.level===label;return{label,on,pick:()=>set({level:label}),style:`flex:1;height:28px;border-radius:7px;border:0;font-size:12px;background:${on?'#2a2a2e':'transparent'};color:${on?'#fff':'#9a9aa0'};font-weight:${on?600:400}`}});
+    const packs=[['A','Digitação 8-bit'],['B','Cresce em pixel'],['C','Insert coin'],['D','Sprites caindo']].map(([letter,name])=>{const on=s.pack===letter;return{letter,name,on,pick:()=>set({pack:letter}),
+      style:`display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;text-align:left;background:${on?'#1f1f23':'#141416'};border:1px solid ${on?'#ff6363':'#2a2a2e'}`}});
+    return{themes,disc,pills,stars,bgModes,bgHint:hint,fx:s.fx,toggleFx:()=>set({fx:!s.fx}),
+      fxTrack:`flex-shrink:0;width:40px;height:24px;border-radius:12px;border:0;padding:3px;background:${s.fx?'#ff6363':'#3a3a3e'};display:flex;justify-content:${s.fx?'flex-end':'flex-start'}`,
+      fxKnob:'width:18px;height:18px;border-radius:50%;background:#fff;display:block',
+      speed:s.speed,speedLabel:s.speed.toFixed(2).replace('.',',')+'×',setSpeed:(e)=>set({speed:parseFloat(e.target.value)}),
+      levels,packs,confirming:s.confirming,askDelete:()=>set({confirming:true}),cancelDelete:()=>set({confirming:false})};
+  }
+}
+</script>
+</body>
+</html>

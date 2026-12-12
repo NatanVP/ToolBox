@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurações — Menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#060607}
+a{color:#ff6363}a:hover{color:#ff8a8a}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ff6363;outline-offset:2px}
+.row:hover{background:#1a1a1d}
+</style>
+</helmet>
+<div style="width:1280px;height:820px;box-sizing:border-box;background:#060607;padding:14px;font-family:Inter,sans-serif;color:#ededed;font-size:13px">
+<div style="height:100%;display:flex;border:1px solid #2a2a2e;border-radius:14px;overflow:hidden;background:#0f0f11">
+<nav style="width:236px;flex-shrink:0;background:#0b0b0d;border-right:1px solid #1f1f23;display:flex;flex-direction:column;padding:14px 10px;gap:4px">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 8px 14px">
+<div style="width:28px;height:28px;border-radius:8px;background:#ff6363;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5"></circle></svg></div>
+<div><div style="font-weight:600;font-size:14px">ToolBox</div><div style="color:#8a8a90;font-size:11px">Configurações</div></div>
+</div>
+<label style="display:flex;align-items:center;gap:8px;background:#161618;border:1px solid #2a2a2e;border-radius:9px;padding:0 10px;height:34px;margin-bottom:10px;color:#9a9aa0">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input placeholder="Buscar ajuste…" aria-label="Buscar ajuste" style="background:none;border:0;outline:0;flex:1;min-width:0;font-size:13px">
+<span style="font-family:'JetBrains Mono';font-size:10px;border:1px solid #2a2a2e;border-radius:5px;padding:1px 5px">Ctrl K</span>
+</label>
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:#b4b4ba;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"></circle><circle cx="17.5" cy="10.5" r="1.5"></circle><circle cx="8.5" cy="7.5" r="1.5"></circle><circle cx="6.5" cy="12.5" r="1.5"></circle><path d="M12 22a10 10 0 1 1 10-10c0 2.5-2 3-3.5 3H16a2 2 0 0 0-1.4 3.4A2 2 0 0 1 12 22z"></path></svg>Temas<span style="margin-left:auto;width:7px;height:7px;border-radius:50%;background:#ff6363" aria-label="alterações não salvas"></span></a>
+<a href="Menu.dc.html" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;background:#1f1f23;color:#fff;text-decoration:none;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff6363" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v6M21 12h-6M12 21v-6M3 12h6"></path></svg>Menu</a>
+<a href="Geral.dc.html" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:#b4b4ba;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Animação e geral</a>
+<div style="margin-top:auto;border-top:1px solid #1f1f23;padding:12px 8px 2px;display:flex;flex-direction:column;gap:6px">
+<span style="color:#8a8a90;font-size:11px">Visual desta janela</span>
+<button style="display:flex;align-items:center;gap:8px;height:32px;background:#161618;border:1px solid #2a2a2e;border-radius:8px;padding:0 10px;text-align:left"><span style="width:12px;height:12px;border-radius:3px;background:#ff6363"></span>Paleta de comandos<svg style="margin-left:auto" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9a9aa0" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</nav>
+<main style="flex:1;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:12px;padding:18px 24px 14px;border-bottom:1px solid #1f1f23">
+<div><h1 style="margin:0;font-size:20px;font-weight:600">Menu</h1><p style="margin:2px 0 0;color:#9a9aa0">O que tem, onde fica e com que tema. Clique numa fatia para editar.</p></div>
+<div role="radiogroup" aria-label="Botão do mouse" style="margin-left:auto;display:flex;gap:6px">
+<sc-for list="{{buttons}}" as="b" hint-placeholder-count="2"><button role="radio" aria-checked="{{b.on}}" onClick="{{b.pick}}" style="{{b.style}}"><span style="{{b.mark}}"></span><span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.2"><span>{{b.label}}</span><span style="font-size:11px;color:#9a9aa0;display:flex;align-items:center;gap:5px"><span style="{{b.chip}}"></span>{{b.theme}}</span></span></button></sc-for>
+</div>
+<div role="tablist" aria-label="Modo do editor" style="display:flex;background:#161618;border:1px solid #2a2a2e;border-radius:9px;padding:3px;gap:3px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+</header>
+
+<div style="flex:1;min-height:0;display:flex">
+<aside aria-label="Catálogo de ações" style="width:240px;flex-shrink:0;border-right:1px solid #1f1f23;padding:14px 12px;display:flex;flex-direction:column;gap:10px">
+<label style="display:flex;align-items:center;gap:8px;background:#161618;border:1px solid #2a2a2e;border-radius:9px;padding:0 10px;height:32px;color:#9a9aa0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input placeholder="Buscar ação ou app" aria-label="Buscar ação ou app" style="background:none;border:0;outline:0;flex:1;min-width:0"></label>
+<sc-for list="{{catalog}}" as="g" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="color:#8a8a90;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 6px">{{g.name}}</span>
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="3">
+<div class="row" draggable="true" style="display:flex;align-items:center;gap:10px;height:34px;padding:0 6px;border-radius:7px;cursor:grab">
+<span style="width:26px;height:26px;border-radius:7px;background:#1f1f23;display:flex;align-items:center;justify-content:center;color:{{i.color}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{i.icon}}"></path></svg></span>
+<span>{{i.label}}</span>
+<svg style="margin-left:auto" width="12" height="12" viewBox="0 0 24 24" fill="#5a5a60" aria-hidden="true"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</aside>
+
+<section aria-label="Editor" style="flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 20px;gap:10px">
+<div style="display:flex;align-items:center;gap:6px;color:#9a9aa0">
+<button style="background:none;border:0;padding:0;color:#ededed;font-weight:500">Raiz</button><span>›</span><span>Ditado</span>
+<span style="margin-left:auto;font-family:'JetBrains Mono';font-size:11.5px;background:#161618;border:1px solid #2a2a2e;border-radius:6px;padding:3px 8px">6 de 8 fatias</span>
+</div>
+<sc-if value="{{radial}}" hint-placeholder-val="{{true}}">
+<div style="flex:1;position:relative;border-radius:12px;background:#0b0b0d;border:1px solid #1f1f23;background-image:radial-gradient(#1c1c20 1px,transparent 1px);background-size:18px 18px">
+<div style="position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;border:1px dashed #2a2a2e"></div>
+<sc-for list="{{slices}}" as="s" hint-placeholder-count="8">
+<button onClick="{{s.pick}}" aria-pressed="{{s.on}}" aria-label="{{s.aria}}" style="{{s.style}}"><span style="color:{{s.color}};display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{s.icon}}"></path></svg></span><span>{{s.label}}</span></button>
+</sc-for>
+<div style="position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#161618;border:1px solid #2a2a2e;display:flex;align-items:center;justify-content:center;color:#9a9aa0;font-size:11px;text-align:center">soltar<br>para voltar</div>
+</div>
+</sc-if>
+<sc-if value="{{list}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;border-radius:12px;background:#0b0b0d;border:1px solid #1f1f23;padding:8px;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{slices}}" as="s" hint-placeholder-count="8">
+<button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="{{s.rowStyle}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#5a5a60" aria-hidden="true"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg><span style="color:{{s.color}};display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{s.icon}}"></path></svg></span><span>{{s.label}}</span><span style="margin-left:auto;color:#8a8a90;font-size:12px">{{s.kind}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</section>
+
+<aside aria-label="Inspetor" style="width:290px;flex-shrink:0;border-left:1px solid #1f1f23;padding:16px;display:flex;flex-direction:column;gap:14px;background:#0d0d0f">
+<div style="display:flex;align-items:center;gap:12px">
+<button aria-label="Trocar ícone" style="width:52px;height:52px;border-radius:12px;background:#1f1f23;border:1px solid #2a2a2e;display:flex;align-items:center;justify-content:center;color:{{cur.color}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{cur.icon}}"></path></svg></button>
+<div><div style="font-size:15px;font-weight:600">{{cur.label}}</div><div style="color:#9a9aa0;font-size:12px">{{cur.kind}}</div></div>
+</div>
+<label style="display:flex;flex-direction:column;gap:5px"><span style="color:#b4b4ba;font-size:12px">Nome</span><input value="{{cur.label}}" style="height:34px;background:#161618;border:1px solid #2a2a2e;border-radius:8px;padding:0 10px"></label>
+<label style="display:flex;flex-direction:column;gap:5px"><span style="color:#b4b4ba;font-size:12px">Descrição</span><textarea rows="2" style="background:#161618;border:1px solid #2a2a2e;border-radius:8px;padding:8px 10px;resize:none">{{cur.desc}}</textarea></label>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="color:#b4b4ba;font-size:12px">{{cur.themeLabel}}</span>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px">
+<sc-for list="{{cur.themes}}" as="t" hint-placeholder-count="8"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" title="{{t.label}}" style="{{t.style}}"><span style="{{t.sw}}"></span><span style="font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{t.label}}</span></button></sc-for>
+</div>
+<span style="color:#8a8a90;font-size:11.5px">{{cur.themeHint}}</span></div>
+<div style="display:flex;flex-direction:column;gap:5px"><span style="color:#b4b4ba;font-size:12px">Destaque só deste item</span>
+<div style="display:flex;gap:6px"><button aria-label="Sem destaque" style="width:30px;height:30px;border-radius:8px;background:#161618;border:1px solid #ff6363"></button><button aria-label="Ciano" style="width:30px;height:30px;border-radius:8px;background:#3ec7ff;border:0"></button><button aria-label="Verde" style="width:30px;height:30px;border-radius:8px;background:#3dff7a;border:0"></button><button aria-label="Rosa" style="width:30px;height:30px;border-radius:8px;background:#ff8fc7;border:0"></button><button aria-label="Mais cores" style="width:30px;height:30px;border-radius:8px;background:#161618;border:1px solid #2a2a2e;color:#9a9aa0">+</button></div></div>
+<button style="margin-top:auto;height:34px;border-radius:8px;background:none;border:1px solid #4a2426;color:#ff8a8d;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>Remover do menu</button>
+</aside>
+</div>
+
+<footer style="display:flex;align-items:center;gap:10px;padding:12px 24px;border-top:1px solid #1f1f23;background:#0c0c0e">
+<span style="color:#8a8a90">Nada pendente no Menu</span>
+<button style="margin-left:auto;height:32px;padding:0 12px;border-radius:8px;background:none;border:1px solid #2a2a2e;color:#6a6a70">Desfazer</button>
+<button style="height:32px;padding:0 16px;border-radius:8px;background:#2a2a2e;border:0;color:#8a8a90;font-weight:600">Salvar</button>
+</footer>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={tab:'radial',sel:0,btn:'tras',th:{0:'Cyberpunk'},bt:{frente:'Geral',tras:'Arcade'}};}
+  renderVals(){
+    const s=this.state,set=(o)=>this.setState(o);
+    const I={mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',cam:'M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6',ai:'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 15l1 2 2 1-2 1-1 2-1-2-2-1 2-1z',clip:'M9 4h6v3H9zM7 5H5v16h14V5h-2',apps:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-2-4-2 1-2-2V4h-4v2L9 8 7 7 5 11l2 1v0l-2 1 2 4 2-1 2 2v2h4v-2l2-2 2 1 2-4z',term:'M4 5h16v14H4zM7 9l3 3-3 3M12 15h5',web:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',plus:'M12 5v14M5 12h14'};
+    const S=[['Ditado','mic','#3ec7ff','Gaveta · 3 itens','Ditar e colar no lugar do cursor.'],['Captura','cam','#ff6363','Ação','Igual ao Meta+Shift+S.'],['Texto com IA','ai','#c58bff','Gaveta · 4 itens','Reescrever, resumir, traduzir.'],['Clipboard','clip','#3dff7a','Ação','Histórico dos últimos itens copiados.'],['Apps','apps','#ffcc00','Gaveta · 5 itens','Seus programas favoritos.'],['Configurações','gear','#b4b4ba','Ação','Abre esta janela.'],[null],[null]];
+    const R=170;
+    const slices=S.map((x,i)=>{const a=-Math.PI/2+i*Math.PI/4,cx=R*Math.cos(a),cy=R*Math.sin(a),on=s.sel===i,empty=!x[0];
+      return{on,pick:()=>empty?null:set({sel:i}),label:empty?'Vazio':x[0],aria:empty?'Fatia vazia':x[0],icon:I[empty?'plus':x[1]],color:empty?'#5a5a60':x[2],kind:empty?'—':x[3],
+        style:`position:absolute;left:calc(50% + ${cx}px);top:calc(50% + ${cy}px);transform:translate(-50%,-50%);width:104px;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;font-size:12px;background:${empty?'transparent':on?'#1f1f23':'#141416'};border:1px ${empty?'dashed #3a3a3e':'solid '+(on?'#ff6363':'#2a2a2e')};color:${empty?'#6a6a70':'#ededed'};box-shadow:${on?'0 0 0 4px #ff636322':'none'}`,
+        rowStyle:`display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:8px;text-align:left;background:${on?'#1f1f23':'transparent'};border:1px solid ${on?'#ff6363':'transparent'};color:${empty?'#6a6a70':'#ededed'}`}});
+    const c=S[s.sel];
+    const TH=[['Herdar','#3a3a3e','#161618'],['ToolBox','#4cc2ff','#0e1116'],['Arcade','#ffcc00','#10101a'],['Cyberpunk','#fcee0a','#0a0a0f'],['Jellykit','#ff8fc7','#fff6fa'],['Fósforo','#3dff7a','#050a06'],['Bauhaus','#f4a300','#f1ece2'],['Memphis','#00c2a8','#fff4e0']];
+    const own=s.th[s.sel]||'Herdar';
+    const isDrawer=/Gaveta/.test(c[3]), isHist=c[0]==='Clipboard';
+    const themes=TH.map(([label,ac,bg])=>{const on=own===label;return{label,on,pick:()=>{const t={...s.th};if(label==='Herdar')delete t[s.sel];else t[s.sel]=label;set({th:t});},
+      sw:`width:100%;height:22px;border-radius:5px;background:${bg};box-shadow:inset 0 0 0 1px #ffffff1a;display:block;border-bottom:4px solid ${ac}`,
+      style:`display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;border-radius:8px;background:${on?'#1f1f23':'#141416'};border:1px solid ${on?'#ff6363':'#26262a'};min-width:0`}});
+    const themeLabel=isDrawer?'Tema desta gaveta':isHist?'Tema da janela do histórico':'Tema desta pílula';
+    const themeHint=isDrawer?'As subgavetas herdam. Ao entrar, o menu funde para este tema.':isHist?'A lista do clipboard que abre ao escolher este item.':'Só esta pílula muda: cor, forma, ícone e foco.';
+    const BT={Geral:'#4cc2ff',Arcade:'#ffcc00'};
+    const buttons=[['frente','Botão da frente','#3ec7ff'],['tras','Botão de trás','#ffcc00']].map(([id,label,mk])=>{const on=s.btn===id,t=s.bt[id];return{label,on,theme:t==='Geral'?'Tema geral':t,pick:()=>set({btn:id}),
+      mark:`width:8px;height:22px;border-radius:3px;background:${mk}`,chip:`width:8px;height:8px;border-radius:2px;background:${BT[t]}`,
+      style:`display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 8px;border-radius:9px;text-align:left;background:${on?'#1f1f23':'#141416'};border:1px solid ${on?'#ff6363':'#2a2a2e'}`}});
+    const cat=[{name:'Ditado e texto',items:[['Ditar','mic','#3ec7ff'],['Texto com IA','ai','#c58bff']]},{name:'Tela',items:[['Captura de tela','cam','#ff6363'],['Clipboard','clip','#3dff7a']]},{name:'Abrir',items:[['Programa','apps','#ffcc00'],['Terminal','term','#b4b4ba'],['Site','web','#3ec7ff'],['Nova gaveta','plus','#ff8a8a']]}];
+    const catalog=cat.map(g=>({name:g.name,items:g.items.map(([label,ic,color])=>({label,icon:I[ic],color}))}));
+    const tabs=[['radial','Radial'],['lista','Lista']].map(([id,label])=>{const on=s.tab===id;return{label,on,pick:()=>set({tab:id}),style:`height:28px;padding:0 14px;border-radius:7px;border:0;background:${on?'#2a2a2e':'transparent'};color:${on?'#fff':'#9a9aa0'};font-weight:${on?600:400}`}});
+    return{tabs,buttons,catalog,slices,radial:s.tab==='radial',list:s.tab==='lista',cur:{label:c[0],icon:I[c[1]],color:c[2],kind:c[3],desc:c[4],themes,themeLabel,themeHint}};
+  }
+}
+</script>
+</body>
+</html>

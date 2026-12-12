@@ -1,0 +1,44 @@
+[package]
+name = "toolbox-settings"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "toolbox-settings"
+path = "src/main.rs"
+
+[[bin]]
+name = "toolbox-studio"
+path = "src/bin/toolbox-studio.rs"
+
+[dependencies]
+# Janela sob demanda, OpenGL/EGL Wayland e acessibilidade AT-SPI (decisão 16).
+eframe = { version = "=0.38.0", default-features = false, features = ["glow", "wayland", "accesskit"] }
+toolbox-core.workspace = true
+toolbox-radial.workspace = true
+# Ícones do tema freedesktop no editor do menu, pela mesma busca e cache do menu radial.
+toolbox-linux.workspace = true
+tiny-skia.workspace = true
+# Rasteriza os desenhos do mouse e do controle (assets/*.svg), recoloridos pela paleta. A mesma
+# versão do toolbox-linux; sem `text`, `system-fonts` nem `raster-images` (as letras são do egui).
+resvg = { version = "0.45", default-features = false }
+# Abre temas sem seguir symlinks nem bloquear em FIFOs.
+libc.workspace = true
+# Força Wayland mesmo quando AccessKit habilita X11 transitivamente.
+winit = { version = "0.30", default-features = false, features = ["wayland"] }
+# Serialização dos modelos validados do núcleo.
+toml = { workspace = true, features = ["display"] }
+# Preserva comentários e campos não editados do config.
+toml_edit = { version = "0.23", default-features = false, features = ["parse", "display", "serde"] }
+
+# Log estruturado de falhas na limpeza de backups.
+tracing.workspace = true
+
+# Lê o `toolboxd doctor --json` (MIT OR Apache-2.0; a mesma do toolbox-linux).
+serde_json = { version = "1", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,95 @@
+[package]
+name = "toolbox-linux"
+description = "Integrações Linux: evdev/uinput, overlay layer-shell, ponte KWin, ações e Handy."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+toolbox-core.workspace = true
+# ioctls de evdev/uinput, poll, eventfd, inotify e clock_gettime sem camada extra (D2: sem crate evdev/nix).
+libc.workspace = true
+# Logs estruturados (nunca teclas nem conteúdo de menus; só estado de dispositivo e integração).
+tracing.workspace = true
+# Geometria e rótulos portáveis, reutilizados pelo overlay sem duplicar desenho.
+toolbox-radial.workspace = true
+# Layer-shell/seat/output/shm, conforme D4 e o spike 08; sem teclado ou event loop periódico.
+smithay-client-toolkit.workspace = true
+# Conexão Wayland e dispatch direto dos protocolos auxiliares.
+wayland-client.workspace = true
+# Protocolo privado de captura de janela do KWin (binding v4) e ponteiro virtual no autoteste.
+wayland-protocols-plasma = { version = "0.3", default-features = false, features = ["client"] }
+# Bindings MIT do PipeWire: captura um quadro por janela com o fd do loop integrado ao poll.
+pipewire = { version = "0.10.1", default-features = false }
+# Escala fracionária, viewport e timestamps reais de apresentação.
+wayland-protocols.workspace = true
+# Tile rasterizado na CPU para shm, sem GPU.
+tiny-skia.workspace = true
+
+# Rasteriza ícones SVG do tema freedesktop uma vez por (nome, tamanho). Sem `text`,
+# `system-fonts` nem `raster-images`: não carrega fontes nem decodifica imagens embutidas.
+resvg = { version = "0.45", default-features = false }
+
+# Subscriber opcional só para o exemplo do overlay; o daemon define seu próprio subscriber.
+tracing-subscriber = { workspace = true, optional = true }
+# Serviço D-Bus da ponte KWin, executor async-io do zbus sem Tokio.
+zbus.workspace = true
+# Desserializa somente o contrato restrito das mensagens do script KWin.
+serde.workspace = true
+# Transporte JSON do callDBus; sem registrar o conteúdo recebido.
+serde_json = { version = "1", default-features = false, features = ["std"] }
+# Aguarda prontidão/saída do Handy por fd e um prazo único, sem polling/Tokio.
+async-io = { version = "2", default-features = false }
+# Faz a corrida entre sinal D-Bus, saída do filho e prazo de inicialização.
+futures-lite = { version = "2", default-features = false, features = ["std"] }
+# Provedores de reescrita (Ollama, OpenAI-compatível) com prazo e limite de bytes.
+ureq.workspace = true
+# Lê `secrets.toml` (0600) como tabela `nome = "valor"`, sem registrar o conteúdo.
+toml.workspace = true
+# Miniaturas PNG da janela do histórico de clipboard, decodificadas linha a linha e reduzidas
+# na hora: a imagem inteira nunca é alocada (a glibc a reteria na arena da thread). Sem
+# features padrão a desligar; MIT OR Apache-2.0; já vinha no Cargo.lock.
+png = "0.17"
+# SIWC (login ChatGPT): SHA-256 do PKCE, aleatoriedade do sistema (state, nonce, host id) e
+# verificação RS256 do ID token contra o JWKS. Já vinha no Cargo.lock pelo rustls do ureq;
+# Apache-2.0 AND ISC. `alloc` é exigido pela verificação RSA.
+ring = { version = "0.17", default-features = false, features = ["alloc"] }
+# base64url sem padding do PKCE e do JWT. Já vinha no Cargo.lock; MIT OR Apache-2.0.
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+
+# Temporário na pasta de destino com publicação exclusiva e limpeza por RAII; MIT OR Apache-2.0.
+# Usado também na captura (Task 3). Também cria, nos testes, binários falsos e logs de argv isolados.
+tempfile = { version = "3", default-features = false }
+# Decodifica e reencoda apenas PNG/JPEG/WebP com limites; MIT OR Apache-2.0.
+# Patch exigido também pelo eframe 0.38 da janela separada; mantém os mesmos codecs.
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
+# Manipula páginas PDF no auxiliar limitado; MIT, sem rayon/Tokio. A série 0.34 evita
+# stringprep e tabelas Unicode-3.0 adicionais (fora das licenças autorizadas nesta fase).
+# Não aceita PDFs criptografados; só o parser nom é habilitado.
+lopdf = { version = "=0.34.0", default-features = false, features = ["nom_parser"] }
+
+[features]
+# Compila o mesmo arquivo atribuído à Task 5 como exemplo, sem criar outro fonte.
+overlay-example = ["dep:tracing-subscriber"]
+
+[[example]]
+name = "overlay"
+path = "src/overlay.rs"
+required-features = ["overlay-example"]
+
+[dev-dependencies]
+# Só o exemplo `input_live` imprime os logs no terminal.
+tracing-subscriber.workspace = true
+# Só o exemplo `game_live` (jogo falso XWayland em tela cheia com grab). Já vinha no Cargo.lock;
+# MIT OR Apache-2.0.
+x11rb = { version = "0.13", default-features = false }
+# Só o exemplo `game_live`: pointer constraints e relative pointer do jogo falso Wayland.
+wayland-protocols = { workspace = true, features = ["client", "unstable"] }
+# Testa o cliente do Secret Service contra um serviço falso numa conexão D-Bus ponto a ponto
+# (par de sockets Unix), sem tocar no barramento nem na carteira do usuário.
+zbus = { workspace = true, features = ["p2p"] }
+
+[lints]
+workspace = true

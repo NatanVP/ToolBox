@@ -1,0 +1,62 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/toolbox-core",
+    "crates/toolbox-radial",
+    "crates/toolbox-linux",
+    "apps/toolboxd",
+    "apps/toolbox-settings",
+]
+# Spikes da Fase 0 são projetos standalone descartáveis.
+exclude = ["research"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+# Núcleo portável
+serde = { version = "1", features = ["derive"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "std"] }
+# Desenho do menu (CPU, sem GPU): medido em docs/research/08-spike-overlay.md
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+# Linux: syscalls evdev/uinput/poll (docs/research/07-spike-input.md)
+libc = "0.2"
+# Linux: layer-shell (docs/research/08-spike-overlay.md)
+# `xkbcommon` (crate `xkbcommon`, MIT; liga a libxkbcommon do sistema): a janela do histórico
+# de clipboard recebe teclado (on_demand) e precisa do layout do usuário para a busca. Sem
+# `calloop`: nada de repetição de tecla por timer.
+smithay-client-toolkit = { version = "=0.19.2", default-features = false, features = ["xkbcommon"] }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+# Linux: ponte KWin por D-Bus, sem Tokio (docs/research/09-spike-kwin.md)
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+# Reescrita de ditado: HTTP bloqueante, sem Tokio (D12). Sem `gzip` (nada de
+# bomba de descompressão) nem `json` (o corpo é montado com serde_json); TLS por
+# rustls com raízes do webpki. MIT OR Apache-2.0.
+ureq = { version = "3.5", default-features = false, features = ["rustls"] }
+# Logs estruturados
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "std", "ansi"] }
+
+# Crates internas
+toolbox-core = { path = "crates/toolbox-core" }
+toolbox-radial = { path = "crates/toolbox-radial" }
+toolbox-linux = { path = "crates/toolbox-linux" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "unwind"

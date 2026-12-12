@@ -1,0 +1,21 @@
+[package]
+name = "toolbox-settings-egui-spike"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+[workspace]
+
+[dependencies]
+# Só no spike: candidato principal da janela de configurações (docs/research/16-janela-configuracoes.md).
+# egui/eframe 0.38 são MIT OR Apache-2.0. Sem x11: se abrir, abriu em Wayland nativo.
+# `glow` (OpenGL/EGL) em vez de wgpu: menos código e menos RAM para uma janela de formulários.
+eframe = { version = "=0.38.0", default-features = false, features = ["glow", "wayland", "accesskit", "default_fonts"] }
+# O desenho real do menu, para a prévia em pixmap.
+toolbox-radial = { path = "../../../crates/toolbox-radial" }
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

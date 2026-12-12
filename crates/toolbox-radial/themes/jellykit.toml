@@ -1,0 +1,160 @@
+# Jellykit (canvas 02): botões de geleia rosados, numerados, com sombra sólida embaixo.
+title = "Jellykit"
+
+[palette]
+background = "#fff6fa"
+surface = "#ffffff"
+text = "#2a1830"
+muted = "#a7809a"
+accent = "#ff8fc7"
+accent_text = "#2a1830"
+border = "#f3cfe0"
+
+[font]
+family = "DM Sans"
+weight = 500
+size = 13.0
+
+[ring]
+style = "ring"
+color = "#f4c6dd"
+width = 2.0
+dash = [2.0, 8.0]
+focus = "transparent"
+
+[item]
+shape = "blob"
+size = 66.0
+fill = "@surface"
+border = "@border"
+border_width = 2.0
+tint_icons = true
+icon = "#7a4a68"
+icon_size = 24.0
+shadow = { color = "#f6d7e6", x = 0.0, y = 6.0 }
+
+[item_focus]
+fill = "@accent"
+border = "@text"
+border_width = 2.0
+icon = "@text"
+shadow = { color = "@text", x = 0.0, y = 6.0 }
+
+[label]
+content = "number"
+position = "below"
+color = "@muted"
+focus_color = "@text"
+size = 11.0
+font = "DM Mono"
+
+[center]
+shape = "blob"
+fill = "@surface"
+border = "@text"
+border_width = 2.0
+text = "@text"
+size = 16.0
+
+[pill]
+fill = "@text"
+border = "transparent"
+radius = 100.0
+text = "#ffffff"
+size = 13.0
+accent = "@accent"
+track = "#ffffff28"
+indicator = "dot"
+
+[recording]
+fill = "@text"
+bars = "@accent"
+
+[notice]
+fill = "@text"
+text = "#ffd6e8"
+accent = "#ff6b6b"
+
+[info]
+fill = "@text"
+text = "#ffffff"
+accent = "@accent"
+
+[window]
+background = "@background"
+border = "@border"
+field = "@surface"
+text = "@text"
+dim = "@muted"
+highlight = "@accent"
+star = "#f5a623"
+radius = 16.0
+border_width = 2.0
+opacity = 1.0
+shadow = { color = "#f6d7e6", x = 0.0, y = 6.0 }
+ok = "#2f9e6e"
+danger = "#d6336c"
+
+[animation]
+open = "elastic"
+duration_ms = 320
+stagger_ms = 55
+
+# Tratamento dos ícones conforme o canvas aprovado.
+[icons]
+style = "duotone"
+stroke_width = 2.0
+duotone_fill = "#ffe3f1"
+
+# Quatro versões do canvas aprovado (anim.py, V), na ordem A–D.
+[motion]
+pack = "c"
+
+[[motion.variant]]
+name = "Elástico"
+open = "elastic"
+close = "shrink"
+focus = "jelly"
+select = "squash"
+burst = false
+loop = "bubbles"
+pill = "pop"
+bars = "bars"
+duration_ms = 320
+stagger_ms = 55
+
+[[motion.variant]]
+name = "Gelatina"
+open = "squash"
+close = "squashout"
+focus = "jelly"
+select = "squash"
+burst = false
+loop = "wobblering"
+pill = "squash"
+bars = "bars"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Bolhas"
+open = "bubble"
+close = "popout"
+focus = "lift"
+select = "press"
+burst = true
+loop = "bubbles"
+pill = "rise"
+bars = "dots"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Gota"
+open = "drip"
+close = "irisclose"
+focus = "glow"
+select = "press"
+burst = false
+loop = "breathe"
+pill = "drop"
+bars = "wave"
+duration_ms = 300

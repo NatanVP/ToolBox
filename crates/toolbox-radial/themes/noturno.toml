@@ -1,0 +1,150 @@
+# Noturno (canvas 39): minimalista escuro, ícones discretos e arco índigo sobre o anel fino.
+title = "Noturno"
+
+[palette]
+background = "#08090a"
+surface = "#141516"
+text = "#f7f8f8"
+muted = "#62666d"
+accent = "#5e6ad2"
+accent_text = "#f7f8f8"
+border = "#23252a"
+
+[font]
+family = "Inter"
+weight = 500
+size = 14.0
+
+[ring]
+style = "ring"
+color = "#1f2023"
+width = 1.0
+# Arco de 3 px sobre o anel, no setor em foco.
+focus = "@accent"
+
+[item]
+shape = "rounded"
+size = 44.0
+radius = 10.0
+fill = "transparent"
+border = "transparent"
+tint_icons = true
+icon = "@muted"
+icon_size = 20.0
+
+[item_focus]
+fill = "#1c1d20"
+border = "#2c2d31"
+border_width = 1.0
+icon = "@text"
+
+[label]
+content = "none"
+color = "@text"
+focus_color = "@text"
+
+[center]
+shape = "none"
+fill = "transparent"
+border = "transparent"
+text = "@text"
+size = 14.0
+
+[pill]
+fill = "@surface"
+border = "@border"
+border_width = 1.0
+radius = 8.0
+text = "#8a8f98"
+size = 12.0
+accent = "@accent"
+track = "#ffffff14"
+indicator = "dot"
+
+[recording]
+fill = "@surface"
+bars = "@text"
+
+[notice]
+fill = "@surface"
+text = "#f2c94c"
+accent = "#f2c94c"
+
+[info]
+fill = "@surface"
+text = "#8a8f98"
+accent = "@accent"
+
+[window]
+background = "@background"
+border = "@border"
+field = "@surface"
+text = "@text"
+dim = "@muted"
+highlight = "@accent"
+star = "#f2c94c"
+radius = 10.0
+ok = "#4cb782"
+danger = "#eb5757"
+
+[animation]
+open = "fade"
+duration_ms = 180
+stagger_ms = 30
+
+# Tratamento dos ícones conforme o canvas aprovado.
+[icons]
+stroke_width = 1.5
+
+# Quatro versões do canvas aprovado (anim.py, V), na ordem A–D.
+[motion]
+pack = "b"
+
+[[motion.variant]]
+name = "Esmaecer"
+open = "fade"
+close = "fadeout"
+focus = "glow"
+select = "press"
+burst = false
+loop = "breathe"
+pill = "fade"
+bars = "bars"
+duration_ms = 180
+stagger_ms = 30
+
+[[motion.variant]]
+name = "Subida suave"
+open = "softrise"
+close = "blurout"
+focus = "lift"
+select = "flash"
+burst = false
+loop = "orbit"
+pill = "rise"
+bars = "bars"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Anel que assenta"
+open = "ringdraw"
+close = "fadeout"
+focus = "glow"
+select = "press"
+burst = true
+loop = "shimmer"
+pill = "fade"
+bars = "wave"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Acende em sequência"
+open = "glowseq"
+close = "fadeout"
+focus = "breathe"
+select = "press"
+burst = true
+loop = "twinkle"
+pill = "fade"
+bars = "dots"
+duration_ms = 300

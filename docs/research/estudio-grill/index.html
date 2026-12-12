@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grill do Estúdio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: conversa de oficina, direta, sem enfeite; o usuário responde rápido e sem medo.
+   IDEA: uma ficha de pedido de bancada: cada pergunta é um cartão preenchível, e no topo a janela já funcionando.
+   PICTURE: a janela do Estúdio como eu entendi, clicável, com Entrada | Resultado | Opções | coluna de ícones.
+   COLOUR and TYPE: verde profundo #00463c no topo, branco abaixo, lima-claro #e6f5c8 e coral #ff6f59 de destaque; Inter Tight + Inter.
+   LAYOUT: faixa verde com a janela grande, barra de progresso, seções de cartões numa coluna de leitura, rodapé com Copiar tudo. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1311);--ink:light-dark(#0f1a17,#e8efe9);--mute:light-dark(#4d5e58,#9fb2aa);
+--line:light-dark(#d6e0db,#24332e);--card:light-dark(#f6f9f7,#121c19);--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;
+--sel:light-dark(#00463c,#bfe39a);--selink:light-dark(#ffffff,#0c1311);--soft:light-dark(#e9f3ec,#1a2a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--deep);color:#fff}
+.top h1{font-size:clamp(30px,4.4vw,48px);max-width:22ch}
+.top p{color:var(--lime);max-width:68ch;margin:12px 0 22px}
+.meter{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;color:var(--lime);font-size:14px}
+.bar{flex:1 1 220px;height:10px;background:#0b5e51;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);width:0;transition:width .3s}
+.save{padding:4px 10px;border-radius:20px;background:#0b5e51;white-space:nowrap}
+/* janela de demonstração */
+.win{background:#151a18;color:#e7ece9;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;border:1px solid #2c3632}
+.wbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #2c3632;font-size:13px;flex-wrap:wrap}
+.wbar b{font-family:"Inter Tight";font-size:15px}
+.wbar .sp{flex:1}
+.wbtn{font:500 13px Inter;background:#232b28;color:#e7ece9;border:1px solid #3a4642;border-radius:8px;padding:7px 12px;cursor:pointer;min-height:36px}
+.wbtn:hover{border-color:var(--lime)}.wbtn.pri{background:var(--lime);color:#0f1a17;border-color:var(--lime)}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 200px 66px;min-height:380px}
+.pane{display:flex;flex-direction:column;border-right:1px solid #2c3632}
+.ph{font:500 11px "JetBrains Mono",monospace;color:#9fb2aa;padding:9px 12px;border-bottom:1px solid #2c3632;display:flex;gap:8px}
+.pane textarea{flex:1;resize:none;background:transparent;color:inherit;border:0;padding:12px;font:14px/1.5 "JetBrains Mono",monospace;outline:none;min-height:220px}
+.pane textarea:focus-visible{box-shadow:inset 0 0 0 2px var(--lime)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid #2c3632;min-height:42px;align-items:center;font-size:12px}
+.chip{background:#232b28;border:1px solid #3a4642;border-radius:14px;padding:3px 9px;color:#e7ece9;font:500 12px Inter;cursor:pointer}
+.chip.on{background:var(--lime);color:#0f1a17;border-color:var(--lime)}
+.chips .hint{color:#7d8f88}
+.opts{padding:12px;border-right:1px solid #2c3632;font-size:13px}
+.opts h4{margin:0 0 4px;font:600 14px "Inter Tight"}
+.opts .d{color:#9fb2aa;font-size:12px;margin-bottom:10px}
+.opts label{display:flex;gap:8px;align-items:center;padding:5px 0;cursor:pointer}
+.opts input{accent-color:#bfe39a;width:16px;height:16px}
+.star{background:none;border:1px solid #3a4642;color:#e7ece9;border-radius:8px;padding:5px 9px;font:500 12px Inter;cursor:pointer;margin-top:12px}
+.rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;background:#101513}
+.cat{font:600 10px Inter;color:#7d8f88;padding:4px 0;border:0;background:none;cursor:pointer;width:52px;border-radius:6px}
+.cat.on{color:var(--lime);background:#1d2622}
+.sq{width:44px;height:44px;border-radius:9px;background:#232b28;border:1px solid #3a4642;color:#e7ece9;font:600 13px "JetBrains Mono",monospace;cursor:pointer;position:relative}
+.sq.on{background:var(--lime);color:#0f1a17;border-color:var(--lime)}
+.sq .f{position:absolute;top:-5px;right:-5px;font-size:10px;color:var(--coral)}
+.sep{width:30px;border-top:1px solid #2c3632;margin:2px 0}
+.wstat{display:flex;justify-content:space-between;gap:10px;padding:7px 14px;border-top:1px solid #2c3632;font:12px "JetBrains Mono",monospace;color:#9fb2aa;flex-wrap:wrap}
+.demo-note{font-size:13px;color:var(--lime);margin-top:10px}
+/* navegação e cartões */
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:18px;border:1px solid var(--line)}
+.scroll a:hover{border-color:var(--deep)}
+html{scroll-padding-top:72px}
+.sec{max-width:860px;margin:0 auto;padding:36px max(4vw,16px) 8px}
+.sec>h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.sec>p{color:var(--mute);margin:0 0 18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px}
+.q.done{border-color:var(--deep)}
+:root[data-theme=dark] .q.done{border-color:#7fae6a}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+.qn{font:600 13px "JetBrains Mono",monospace;color:var(--mute);flex:none}
+.q h3{font-size:20px}
+.ok{margin-left:auto;font-size:12px;color:var(--deep);flex:none;font-weight:600}
+:root[data-theme=dark] .ok{color:#bfe39a}
+.lab{font-weight:600;font-size:14px;margin:12px 0 4px}
+.und{margin:0;max-width:70ch}
+.ideas{margin:4px 0 0;padding-left:20px;max-width:70ch}
+.ideas li{margin:3px 0}
+.ops{display:grid;gap:8px;margin-top:6px}
+.op{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;min-height:44px}
+.op:hover{border-color:var(--deep)}
+.op input{margin-top:4px;width:18px;height:18px;accent-color:var(--deep);flex:none}
+.op.on{border-color:var(--deep);background:var(--soft)}
+.op b{font-weight:600}.op small{display:block;color:var(--mute);font-size:14px}
+.rec{display:inline-block;font-size:12px;font-weight:600;color:#7a2a1d;background:#ffe1da;border-radius:10px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+:root[data-theme=dark] .rec{color:#ffd3c9;background:#4a221b}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin-top:6px}
+.it{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);cursor:pointer;font-size:14px}
+.it input{margin-top:3px;accent-color:var(--deep);flex:none}
+.it small{display:block;color:var(--mute);font-size:13px}
+.it.on{border-color:var(--deep)}
+.mine{font-size:11px;color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:0 6px;margin-left:4px}
+.react{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.rb{font:500 14px Inter;padding:9px 14px;min-height:40px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.rb.on{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.rb:focus-visible,.op:focus-within,.it:focus-within,textarea:focus-visible,.wbtn:focus-visible,.sq:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.note{width:100%;margin-top:10px;min-height:64px;font:16px/1.45 Inter;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.decided{font-size:14px;background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:8px}
+.foot{background:var(--deep);color:#fff;margin-top:30px}
+.foot p{color:var(--lime);max-width:70ch}
+.foot .wbtn{font-size:15px;padding:12px 18px}
+#out{width:100%;min-height:160px;margin-top:14px;background:#0b302a;color:var(--lime);border:1px solid #11695b;border-radius:10px;padding:12px;font:13px/1.5 "JetBrains Mono",monospace;display:none}
+@media(max-width:900px){.wgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.opts{border-top:1px solid #2c3632}.rail{flex-direction:row;flex-wrap:wrap;justify-content:center;border-top:1px solid #2c3632;padding:8px}.sep{display:none}}
+@media(max-width:600px){.wgrid{grid-template-columns:minmax(0,1fr)}.pane textarea{min-height:130px}.q{padding:16px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<h1>Estúdio do ToolBox: o que eu entendi e o que falta você decidir</h1>
+<p>Lá embaixo há 37 cartões. Em cada um: o que eu entendi, minhas ideias, as alternativas, um "gostei / não gostei" e uma caixa para você pedir outra coisa. Tudo salva sozinho; quando terminar, me avise no chat que eu leio daqui.</p>
+<div class="win" id="win">
+ <div class="wbar"><b>Estúdio</b><span style="color:#9fb2aa">Texto · <span id="wtool">Limpar texto</span></span><span class="sp"></span>
+  <button class="wbtn" id="undo" title="Ctrl+Z">Desfazer</button><button class="wbtn" id="reset">Recomeçar</button><button class="wbtn pri" id="copy">Copiar</button></div>
+ <div class="wgrid">
+  <div class="pane"><div class="ph">ENTRADA · original, não muda</div>
+   <textarea id="inp" aria-label="Entrada" spellcheck="false">  Maçã
+banana
+  Maçã
+
+Ação de graças
+cenoura
+banana
+Óculos escuros</textarea></div>
+  <div class="pane"><div class="ph">RESULTADO · acumula as ferramentas, dá para digitar</div>
+   <div class="chips" id="chips"></div>
+   <textarea id="res" aria-label="Resultado" spellcheck="false"></textarea></div>
+  <div class="opts" id="opts"></div>
+  <div class="rail" id="rail"></div>
+ </div>
+ <div class="wstat"><span id="st1"></span><span>nada sai deste computador</span></div>
+</div>
+<p class="demo-note">Prévia que funciona: clique nos quadradinhos da direita em sequência, mexa nas opções, digite no Resultado, use Desfazer e Recomeçar. Só a categoria Texto está ligada aqui.</p>
+<div class="meter"><span id="cnt">0 de 37 respondidas</span><div class="bar"><i id="barfill"></i></div><span class="save" id="save">Conectando…</span></div>
+</div>
+</header>
+<nav class="nav"><div class="scroll" id="nav"></div></nav>
+<main id="main"></main>
+<footer class="band foot">
+<div class="wrap">
+<h2 style="font-size:28px">Terminou?</h2>
+<p>As respostas já ficam salvas no artefato e eu leio direto daqui. Se aparecer "só neste navegador" lá no topo, clique abaixo e cole o texto no chat.</p>
+<button class="wbtn pri" id="exp">Copiar todas as respostas</button>
+<textarea id="out" readonly aria-label="Respostas em texto"></textarea>
+</div>
+</footer>
+<script>
+{
+/* ---------- conteúdo do grill ---------- */
+const KEEP=[{v:'manter',l:'Manter assim',rec:1},{v:'mudar',l:'Quero mudar',d:'Explique na caixa abaixo.'}];
+const SECS=[
+{id:'decidido',t:'Já decidido no chat',p:'Só confira se eu entendi certo. Se estiver tudo bem, marque "Manter assim".',qs:[
+{id:'a1',t:'O Estúdio mora no toolbox-settings',u:'O Estúdio vira uma aba do toolbox-settings. Vindo do menu radial, a janela já abre direto nele, sem as abas de Temas, Menu e Animação na frente, e com um botão para ir às configurações.',ops:KEEP},
+{id:'a2',t:'Jellykit só como referência de comportamento',u:'Abro cada ferramenta no navegador, anoto o painel de opções, os modos e o que cada opção faz, e escrevemos tudo do zero em Rust. Não dá para copiar o código: o site não tem licença, e o app não pode usar webview.',ops:KEEP},
+{id:'a3',t:'Quadradinhos na coluna da direita',u:'Da esquerda para a direita: Entrada, Resultado, opções da ferramenta e uma coluna estreita com os quadradinhos. É como está na prévia lá em cima.',ops:KEEP},
+{id:'a4',t:'Esquerda fixa, direita acumulando',u:'A esquerda guarda o texto original e nunca muda. A direita mostra o resultado: cada ferramenta nova trabalha em cima do que já está nela, e dá para digitar ali. Recomeçar devolve o original para a direita e Desfazer volta uma ferramenta.',ops:KEEP},
+{id:'a5',t:'O resultado sai por Copiar',u:'Não existe "colar no lugar": o resultado vai para o clipboard e você cola com Ctrl+V. Sem texto selecionado, a janela abre vazia.',ops:KEEP},
+{id:'a6',t:'Favoritas no topo e numa aba própria',u:'A estrela põe a ferramenta no topo da coluna da categoria, e uma aba Favoritas junta as favoritas de todas as categorias. Favorita não vira pílula no menu radial.',ops:KEEP}]},
+{id:'janela',t:'Janela e fluxo',p:'Como a janela se comporta no dia a dia.',qs:[
+{id:'b1',t:'Onde e de que tamanho a janela abre',u:'Você segura o botão do mouse, escolhe o Estúdio e a janela aparece.',ops:[
+ {v:'lembra',l:'Lembra posição e tamanho da última vez',rec:1},{v:'centro',l:'Centralizada e grande'},{v:'cursor',l:'Perto do cursor, tamanho médio'},{v:'cheia',l:'Tela cheia'}]},
+{id:'b2',t:'Depois de copiar',u:'Muitas vezes você vai copiar e voltar para o app de antes.',ops:[
+ {v:'dois',l:'Dois botões: "Copiar" e "Copiar e fechar"; Esc fecha',rec:1},{v:'fica',l:'Só "Copiar"; a janela fica aberta'},{v:'fecha',l:'Copiar sempre fecha a janela'}]},
+{id:'b3',t:'Pílulas do Estúdio no menu radial',u:'Hoje o menu tem pílulas que transformam a seleção na hora. O Estúdio precisa de pelo menos uma entrada no menu.',ops:[
+ {v:'uma',l:'Uma pílula "Estúdio", que abre na última ferramenta',rec:1},{v:'porcat',l:'Uma pílula por categoria (Texto, Dev, Dados…)'},{v:'gaveta',l:'Uma gaveta "Estúdio" com as categorias dentro'}]},
+{id:'b4',t:'Qual ferramenta aparece ao abrir',u:'O texto selecionado cai na Entrada, mas alguma ferramenta precisa vir marcada.',ops:[
+ {v:'ultima',l:'A última que você usou',rec:1},{v:'detecta',l:'Uma escolhida pelo conteúdo (JSON → Formatar JSON, link → Analisar URL)'},{v:'fixa',l:'Sempre a mesma, que você define'}]},
+{id:'b5',t:'Sugestão pelo conteúdo',u:'Ideia minha: se o texto parecer JSON, CSV, Base64, JWT ou um timestamp, aparece um aviso discreto acima do Resultado, por exemplo "Parece JSON → Formatar". Clicou, aplicou.',ops:[
+ {v:'sugere',l:'Sim, como sugestão discreta',rec:1},{v:'nao',l:'Não, sem sugestões'},{v:'auto',l:'Aplicar sozinho, sem perguntar'}]},
+{id:'b6',t:'Os passos aplicados à vista',u:'Ideia minha: uma fileira de etiquetas acima do Resultado, como "Limpar › Ordenar › camelCase". Clicar numa etiqueta volta àquele ponto e o X tira o passo. Na prévia, as etiquetas já funcionam assim.',ops:[
+ {v:'chips',l:'Etiquetas clicáveis acima do Resultado',rec:1},{v:'ctrlz',l:'Só Desfazer e Ctrl+Z'},{v:'lista',l:'Uma lista de histórico separada'}]},
+{id:'b7',t:'Receitas',u:'Ideia minha: salvar uma sequência de passos com nome (por exemplo "Limpar lista de e-mails") e reaplicar com um clique em outro texto.',ops:[
+ {v:'estudio',l:'Receitas dentro do Estúdio',rec:1},{v:'pilula',l:'Receitas, e cada uma pode virar pílula do menu radial'},{v:'depois',l:'Agora não'}]},
+{id:'b8',t:'Quando você digita no Resultado',u:'Você aplica Limpar, corrige uma palavra à mão no Resultado e depois aplica Ordenar. A sua correção precisa sobreviver.',ops:[
+ {v:'passo',l:'A digitação vira um passo "Edição manual"; o que vem depois trabalha em cima dela',rec:1},{v:'avisa',l:'Mexer nas opções de antes descarta a digitação, com aviso'},{v:'trava',l:'Depois de digitar, as opções das ferramentas anteriores travam'}]},
+{id:'b9',t:'Ver o que mudou',u:'Para comparar a esquerda com a direita com mais facilidade.',ops:[
+ {v:'botao',l:'Botão "Ver diferenças" que pinta no Resultado o que mudou',rec:1},{v:'sempre',l:'Sempre pintado'},{v:'nunca',l:'Não precisa'}]},
+{id:'b10',t:'Barra de baixo com números',u:'Por exemplo "12 → 8 linhas · 340 → 290 caracteres", como na prévia.',ops:[
+ {v:'sim',l:'Sim',rec:1},{v:'mais',l:'Sim, com palavras e tempo de leitura também'},{v:'nao',l:'Não'}]},
+{id:'b11',t:'O texto fica guardado?',u:'Pelas regras do projeto, o texto nunca entra em log. A pergunta é se ele fica salvo em disco quando você fecha a janela.',ops:[
+ {v:'nada',l:'Nada em disco: fechou, sumiu',rec:1},{v:'rascunho',l:'O último texto volta quando você abre de novo'},{v:'hist',l:'Histórico das últimas 10 sessões'}]},
+{id:'b12',t:'Ferramentas que geram sem entrada',u:'UUID, senha, Lorem ipsum e dados fictícios não transformam nada: elas criam texto.',ops:[
+ {v:'direita',l:'"Gerar" põe o resultado na direita, e "Gerar de novo" troca',rec:1},{v:'cursor',l:'Insere onde o cursor está no Resultado'},{v:'copia',l:'Gera e já copia, sem mexer nas caixas'}]},
+{id:'b13',t:'Ferramentas que comparam dois textos',u:'Comparar textos e Comparar JSON precisam de dois lados.',ops:[
+ {v:'ambos',l:'Por padrão compara a esquerda com a direita, com a opção de colar outro texto',rec:1},{v:'lr',l:'Só esquerda × direita'},{v:'terceira',l:'Sempre abre uma terceira caixa'}]},
+{id:'b14',t:'Opções ao vivo ou com botão',u:'No jellykit, o resultado muda na hora em que você marca uma opção.',ops:[
+ {v:'vivo',l:'Ao vivo; botão Aplicar só para texto enorme (mais de 1 MB)',rec:1},{v:'sempre',l:'Sempre ao vivo'},{v:'botao',l:'Sempre com botão Aplicar'}]}]},
+{id:'coluna',t:'Coluna de ferramentas',p:'Como achar e organizar as ferramentas.',qs:[
+{id:'c1',t:'Como as categorias aparecem na coluna',u:'São 7 categorias mais Favoritas. A coluna é estreita.',ops:[
+ {v:'topo',l:'Botões de categoria no topo da coluna e os quadradinhos dela embaixo (como na prévia)',rec:1},{v:'rola',l:'Todas as categorias numa coluna só, rolando, com títulos'},{v:'menu',l:'Um menu suspenso para escolher a categoria'}]},
+{id:'c2',t:'Busca de ferramenta',u:'Ideia minha: um campo de busca no topo da coluna que acha ferramenta em qualquer categoria, por nome ou apelido ("maiúscula", "base64", "csv").',ops:[
+ {v:'sim',l:'Sim, com Ctrl+K',rec:1},{v:'simples',l:'Sim, sem atalho'},{v:'nao',l:'Não precisa'}]},
+{id:'c3',t:'Como é um quadradinho',u:'Você falou em "quadradinhos com os ícones".',ops:[
+ {v:'icone',l:'Só o ícone; o nome aparece ao passar o mouse',rec:1},{v:'nome',l:'Ícone e um nome curto embaixo (coluna mais larga)'},{v:'lista',l:'Lista com ícone e nome'}]},
+{id:'c4',t:'Juntar ferramentas parecidas',u:'O jellykit tem 14 ferramentas só de caixa (camelCase, snake_case…) e 6 de extração. A ideia é juntar em uma ferramenta com opções: "Caixa" com botões para cada estilo, "Extrair" com caixinhas, "Codificar" com formato e direção, "Hash" com algoritmo. Ficam menos quadradinhos e o mesmo poder.',ops:[
+ {v:'juntar+',l:'Juntar, e poder favoritar uma variante como quadradinho próprio (ex.: só camelCase)',rec:1},{v:'juntar',l:'Juntar, sem variantes'},{v:'separar',l:'Separadas, como no jellykit'}]},
+{id:'c5',t:'Ferramenta que cabe em duas categorias',u:'"Caixa" serve para Texto e Dev; JSON serve para Dev e Dados.',ops:[
+ {v:'duas',l:'Aparece nas duas',rec:1},{v:'uma',l:'Só na principal'}]},
+{id:'c6',t:'Ordem dentro da categoria',u:'Favoritas sempre em cima. E o resto?',ops:[
+ {v:'arrasta',l:'Uma ordem boa de fábrica, e você arrasta para mudar',rec:1},{v:'uso',l:'As mais usadas sobem sozinhas'},{v:'alfa',l:'Alfabética'}]}]},
+{id:'leva1',t:'Catálogo da primeira leva',p:'Marque o que entra. As que já vêm marcadas são minha sugestão de uso diário. "ideia minha" indica uma ferramenta que não existe no jellykit.',qs:[
+{id:'d1',t:'Ordem das levas',u:'Texto, Dev e Dados recebem texto e devolvem texto, então usam o mesmo editor e rendem mais rápido.',ops:[
+ {v:'padrao',l:'Leva 1 Texto + Dev + Dados → 2 Imagens → 3 PDF → 4 Design + Arquivos',rec:1},{v:'img',l:'Texto e Imagens primeiro, o resto depois'},{v:'tudo',l:'Tudo de uma vez, numa fase grande'}]},
+{id:'d2',t:'Texto',kind:'cat',u:'O que fica na categoria Texto.',items:[
+ ['Limpar texto','Limpar/Extrair; espaços, linhas vazias, duplicadas, URLs, e-mails, HTML, aspas',1],['Caixa','MAIÚSCULAS, minúsculas, Título, Frase, camel, Pascal, snake, kebab, CONSTANT, dot, path',1],['Ordenar linhas','A→Z, Z→A, natural, por tamanho, inverter, embaralhar',1],['Localizar e substituir','texto simples ou regex',1],['Extrair','URLs, e-mails, números, telefones, hashtags, menções',1],['Contar e analisar','palavras, caracteres, bytes, linhas, frases, tempo de leitura',1],['Comparar textos','diferenças linha a linha',1],['Remover acentos','"Ação" → "Acao"',1,1],['Prefixo e sufixo por linha','ex.: aspas e vírgula para virar lista',1,1],['Juntar e quebrar linhas','juntar com separador, quebrar por vírgula ou a cada N caracteres',1,1],['Numerar linhas','adicionar ou remover números',1],['Slug de URL','"Meu Título" → "meu-titulo"',1],['Lorem ipsum','parágrafos, frases ou palavras',1],['Ocultar dados sensíveis','e-mails, telefones, cartões, CPF',1],['Caracteres invisíveis','mostra e remove tabs, NBSP e zero-width',1],['Remover tags HTML','',1],['Markdown ⇄ HTML','',1],['Sumário de Markdown','índice com âncoras',1],['Texto estilizado','𝗻𝗲𝗴𝗿𝗶𝘁𝗼, 𝘪𝘵á𝘭𝘪𝘤𝘰, riscado, de cabeça para baixo e de volta ao normal',1],['Formatar Markdown','',0],['Palavras e frases repetidas','',0],['Inspetor Unicode','code point e bytes de cada caractere',0],['Criptografar texto com senha','',0]]},
+{id:'d3',t:'Dev',kind:'cat',u:'Ferramentas de desenvolvimento.',items:[
+ ['Codificar e decodificar','Base64, Base32, URL, entidades HTML, hex, binário, escape Unicode, ROT13, Morse',1],['Hash','MD5, SHA-1/256/384/512, HMAC',1],['JSON','formatar, minificar, validar, ordenar chaves, escapar',1],['YAML ⇄ JSON','',1],['Formatar XML','formatar, minificar, validar',1],['Formatar SQL','formatar e minificar',1],['Formatar HTML e CSS','formatar e minificar',1],['Testador de regex','destaque, grupos, substituir',1],['Decodificar JWT','',1],['UUID e Nano ID','v4 e v7',1],['Timestamp ⇄ data','',1],['Senha e texto aleatório','',1],['Base numérica','de 2 a 36',1],['Analisar e limpar URL','partes da URL e remoção de utm, fbclid',1],['Cron explicado','"0 9 * * 1" → "toda segunda às 9h"',1],['Query string ⇄ tabela','',0],['cURL → código','fetch, Python, Rust',0],['Calculadora chmod','',0],['Sub-rede CIDR','',0],['JSON → TypeScript','',0],['Commit convencional','',0],['Gerador de .gitignore','',0],['Códigos HTTP e tipos MIME','consulta',0],['Escapar regex','',0]]},
+{id:'d4',t:'Dados',kind:'cat',u:'CSV, JSON e números.',items:[
+ ['Tabela CSV','abre o CSV como planilha para ver, ordenar e filtrar',1],['Limpar CSV','aparar, remover duplicadas, renomear colunas',1],['CSV ⇄ JSON','',1],['Trocar delimitador','vírgula, ponto e vírgula, tab, pipe',1],['Validar CSV','linhas tortas, cabeçalho repetido',1],['Estatística','média, mediana, moda, desvio, percentis',1],['JSON em árvore','explorar abrindo e fechando',1],['Comparar JSON','',1],['Lista → IN do SQL','"a b c" → (\'a\',\'b\',\'c\')',1],['Dividir e juntar colunas','',0],['Duplicadas e valores faltando','',0],['JSONPath','',0],['JSON achatar/desachatar','',0],['Schema de JSON','',0],['CSV/JSON → INSERT SQL','',0],['Dados fictícios','nomes, e-mails, CPFs de teste',0],['Gráfico rápido de CSV','',0]]}]},
+{id:'proximas',t:'Próximas levas',p:'Imagens, PDF, Design e Arquivos não são texto: entram de outro jeito.',qs:[
+{id:'e1',t:'Como uma imagem entra no Estúdio',multi:1,u:'Na esquerda fica a imagem original; na direita, o resultado acumulando, como no texto. Pode marcar mais de uma.',ops:[
+ {v:'clip',l:'Imagem copiada (print, imagem do navegador)',rec:1},{v:'dolphin',l:'Arquivo selecionado no Dolphin',rec:1},{v:'arrastar',l:'Arrastar o arquivo para a janela',rec:1},{v:'abrir',l:'Botão Abrir arquivo',rec:1}]},
+{id:'e2',t:'Como imagem e PDF saem',u:'Texto sai por Copiar. Imagem e PDF podem sair como arquivo.',ops:[
+ {v:'ambos',l:'Copiar e também "Salvar ao lado do original" (nunca sobrescreve)',rec:1},{v:'copiar',l:'Só copiar'},{v:'salvar',l:'Só salvar arquivo novo'}]},
+{id:'e3',t:'Imagens',kind:'cat',u:'Ferramentas de imagem.',items:[
+ ['Comprimir','com prévia de qualidade',1],['Converter formato','PNG, JPG, WebP, AVIF',1],['Redimensionar','',1],['Recortar','livre ou em proporção',1],['Girar e espelhar','',1],['Remover metadados','EXIF e GPS',1],['Borrar ou pixelar área','esconder dados num print',1],['Anotar','setas, caixas, texto',1],['Moldura de print','fundo, sombra, cantos',1],['Remover fundo sólido ou branco','',1],['Extrair cores e paleta','',1],['Filtros','cinza, sépia, inverter, brilho, contraste',1],['Juntar imagens','lado a lado ou empilhadas',1],['Várias imagens de uma vez','lote',1],['Ver metadados','',0],['Marca d\'água','',0],['Bordas e cantos arredondados','',0],['Dividir em grade','',0],['Favicon e ICO','',0],['Imagem → Base64','',0],['Mockup de janela ou celular','',0],['Meme e legenda','',0],['ASCII art','',0],['GIF de imagens','',0]]},
+{id:'e4',t:'PDF',kind:'cat',u:'Ferramentas de PDF. Hoje já existem juntar, dividir e girar pelo Dolphin.',items:[
+ ['Juntar','',1],['Dividir','',1],['Comprimir','',1],['Organizar páginas','grade: reordenar, apagar, girar, duplicar',1],['Extrair páginas','',1],['Imagens → PDF','',1],['PDF → imagens','',1],['PDF → texto','',1],['Assinar','',1],['Tarjar de verdade','remove o texto, não só cobre',1],['Numerar páginas','',0],['Marca d\'água','',0],['Proteger com senha','',0],['Ver e remover metadados','',0],['Recortar margens','',0],['Juntar frente e verso de scanner','',0],['Texto ou Markdown → PDF','',0],['Comparar PDFs','',0],['Anotar','',0]]},
+{id:'e5',t:'Design',kind:'cat',u:'Cor, CSS e medidas.',items:[
+ ['Cor','seletor e conversor HEX, RGB, HSL, OKLCH, ligado ao conta-gotas que já existe',1],['Paleta','',1],['Contraste WCAG','',1],['Gradiente CSS','',1],['px ⇄ rem','',1],['Proporção de tela','aspect ratio',1],['Otimizar SVG','',1],['SVG → PNG','',1],['Sombra CSS','',0],['Border-radius','',0],['Escala tipográfica','',0],['clamp() CSS','',0],['Simulador de daltonismo','',0],['Glass, neumorfismo e afins','',0]]},
+{id:'e6',t:'Arquivos',kind:'cat',u:'Arquivos selecionados no Dolphin ou arrastados para a janela.',items:[
+ ['Hash de arquivo','',1],['Comparar dois arquivos','',1],['Duplicados numa pasta','por conteúdo',1],['Renomear em lote','',1],['Abrir e criar ZIP','',1],['Inspecionar arquivo','tipo real e hex',0],['Tamanho de pasta','',0],['Criptografar arquivo com senha','',0]]},
+{id:'f1',t:'O que eu não perguntei',kind:'free',u:'Qualquer coisa que faltou: uma ferramenta, um jeito de usar, algo que você odeia em apps assim.'}]}];
+
+const ALL=SECS.flatMap(s=>s.qs);
+const S={};
+let db=null,mode='local';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{Object.assign(S,JSON.parse(localStorage.getItem('estudio-grill')||'{}'))}catch(e){}
+
+/* ---------- render dos cartões ---------- */
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+nav.innerHTML=SECS.map(s=>`<a href="#${s.id}">${esc(s.t)}</a>`).join('');
+let n=0;
+main.innerHTML=SECS.map(s=>`<section class="sec" id="${s.id}"><h2>${esc(s.t)}</h2><p>${esc(s.p)}</p>${s.qs.map(q=>card(q,++n)).join('')}</section>`).join('');
+function card(q,i){
+ let body='';
+ if(q.ops){const t=q.multi?'checkbox':'radio';
+  body=`<div class="lab">${q.multi?'Alternativas (pode marcar várias)':'Alternativas'}</div><div class="ops">${q.ops.map(o=>`<label class="op"><input type="${t}" name="o-${q.id}" value="${o.v}"><span><b>${esc(o.l)}</b>${o.rec?'<span class="rec">minha sugestão</span>':''}${o.d?`<small>${esc(o.d)}</small>`:''}</span></label>`).join('')}</div>`}
+ if(q.kind==='cat'){body=`<div class="lab">Marque o que entra</div><div class="items">${q.items.map((it,k)=>`<label class="it"><input type="checkbox" data-k="${k}"><span>${esc(it[0])}${it[3]?'<span class="mine">ideia minha</span>':''}${it[1]?`<small>${esc(it[1])}</small>`:''}</span></label>`).join('')}</div>`}
+ const react=q.kind==='free'?'':`<div class="react" role="group" aria-label="Reação">${['Gostei','Não gostei','Tanto faz'].map(r=>`<button type="button" class="rb" data-r="${r}">${r}</button>`).join('')}</div>`;
+ return `<article class="q" id="q-${q.id}" data-id="${q.id}"><div class="qh"><span class="qn">${i}</span><h3>${esc(q.t)}</h3><span class="ok" hidden>respondida</span></div>
+ <div class="lab">O que eu entendi</div><p class="und">${esc(q.u)}</p>${body}${react}
+ <textarea class="note" placeholder="${q.kind==='free'?'Escreva aqui':'Quero diferente / observação (opcional)'}" aria-label="Observação"></textarea></article>`}
+
+function defaults(q){return q.kind==='cat'?q.items.map((it,k)=>it[2]?k:-1).filter(k=>k>=0):null}
+function answered(q){const s=S[q.id];return !!(s&&(s.r||(s.o&&s.o.length)||s.n||s.touched))}
+function paint(q){
+ const el=document.getElementById('q-'+q.id),s=S[q.id]||{};
+ el.querySelectorAll('.op input').forEach(inp=>{const on=Array.isArray(s.o)?s.o.includes(inp.value):s.o===inp.value;inp.checked=on;inp.closest('.op').classList.toggle('on',on)});
+ if(q.kind==='cat'){const sel=s.it||defaults(q);el.querySelectorAll('.it input').forEach(inp=>{const on=sel.includes(+inp.dataset.k);inp.checked=on;inp.closest('.it').classList.toggle('on',on)})}
+ el.querySelectorAll('.rb').forEach(b=>b.classList.toggle('on',s.r===b.dataset.r));
+ const ta=el.querySelector('.note');if(document.activeElement!==ta)ta.value=s.n||'';
+ const a=answered(q);el.classList.toggle('done',a);el.querySelector('.ok').hidden=!a}
+function progress(){const c=ALL.filter(answered).length;document.getElementById('cnt').textContent=`${c} de ${ALL.length} respondidas`;document.getElementById('barfill').style.width=(100*c/ALL.length)+'%'}
+function repaint(){ALL.forEach(paint);progress()}
+
+/* ---------- salvar ---------- */
+const timers={},chain={};
+const saveEl=document.getElementById('save');
+function setSave(t){saveEl.textContent=t}
+function change(id){
+ S[id].t=Date.now();
+ try{localStorage.setItem('estudio-grill',JSON.stringify(S))}catch(e){}
+ paint(ALL.find(q=>q.id===id));progress();
+ if(!db)return;
+ clearTimeout(timers[id]);setSave('Salvando…');
+ timers[id]=setTimeout(()=>{
+  const data=JSON.parse(JSON.stringify(S[id]));
+  chain[id]=(chain[id]||Promise.resolve()).then(()=>db.doc('respostas/'+id).set(data)).then(()=>setSave('Salvo no artefato ✓')).catch(e=>{
+   if(e&&e.code==='unavailable'){setTimeout(()=>change(id),1500)}else{db=null;setSave('Só neste navegador: use Copiar no fim')}})
+ },600)}
+main.addEventListener('change',ev=>{
+ const el=ev.target.closest('.q');if(!el)return;const id=el.dataset.id,q=ALL.find(x=>x.id===id);S[id]=S[id]||{};
+ if(ev.target.matches('.op input')){S[id].o=q.multi?[...el.querySelectorAll('.op input:checked')].map(i=>i.value):ev.target.value}
+ else if(ev.target.matches('.it input')){S[id].it=[...el.querySelectorAll('.it input:checked')].map(i=>+i.dataset.k);S[id].touched=1}
+ else return;change(id)});
+main.addEventListener('click',ev=>{
+ const b=ev.target.closest('.rb');if(!b)return;const id=b.closest('.q').dataset.id;S[id]=S[id]||{};
+ S[id].r=S[id].r===b.dataset.r?'':b.dataset.r;change(id)});
+main.addEventListener('input',ev=>{
+ if(!ev.target.matches('.note'))return;const id=ev.target.closest('.q').dataset.id;S[id]=S[id]||{};S[id].n=ev.target.value;change(id)});
+repaint();
+setSave('Só neste navegador por enquanto');
+(async()=>{
+ const tm=setTimeout(()=>setSave('Só neste navegador: use Copiar no fim'),10000);
+ try{
+  const d=window.claude&&await window.claude.use('db');
+  if(!d){clearTimeout(tm);setSave('Só neste navegador: use Copiar no fim');return}
+  const snap=await d.collection('respostas').get();clearTimeout(tm);
+  snap.docs.forEach(doc=>{const v=doc.data();if(!v)return;const cur=S[doc.id];if(!cur||(v.t||0)>=(cur.t||0))S[doc.id]=v});
+  db=d;setSave('Salvo no artefato ✓');repaint();
+  Object.keys(S).forEach(id=>{const doc=snap.docs.find(x=>x.id===id);if(!doc||(S[id].t||0)>((doc.data()||{}).t||0))change(id)});
+ }catch(e){clearTimeout(tm);setSave('Só neste navegador: use Copiar no fim')}
+})();
+
+/* ---------- exportar ---------- */
+document.getElementById('exp').addEventListener('click',()=>{
+ let n=0;const lines=[];
+ SECS.forEach(s=>{lines.push('## '+s.t);s.qs.forEach(q=>{n++;const v=S[q.id]||{};const parts=[];
+  if(q.ops){const sel=[].concat(v.o||[]);parts.push('escolha: '+(sel.length?sel.map(x=>q.ops.find(o=>o.v===x).l).join(' + '):'—'))}
+  if(q.kind==='cat'){const sel=v.it||defaults(q);parts.push((v.it?'':'(sugestão, sem mexer) ')+'entram: '+sel.map(k=>q.items[k][0]).join(', '))}
+  if(v.r)parts.push('reação: '+v.r);if(v.n)parts.push('obs: '+v.n);
+  lines.push(`${n}. ${q.t} | ${parts.join(' | ')}`)})});
+ const out=document.getElementById('out');out.style.display='block';out.value=lines.join('\n');out.select();
+ navigator.clipboard&&navigator.clipboard.writeText(out.value).then(()=>{document.getElementById('exp').textContent='Copiado ✓'}).catch(()=>{document.getElementById('exp').textContent='Selecionei o texto: Ctrl+C'})});
+
+/* ---------- prévia da janela ---------- */
+const noAcc=x=>x.normalize('NFD').replace(/\p{M}/gu,'');
+const T={
+ limpar:{n:'Limpar texto',i:'¶',d:'Arruma espaços e linhas.',o:[['trim','Aparar cada linha',1],['vazias','Remover linhas vazias',1],['dup','Remover duplicadas',1],['ic','Duplicadas ignorando maiúsculas',0]],
+  f:(x,o)=>{let L=x.split('\n');if(o.trim)L=L.map(l=>l.trim());if(o.vazias)L=L.filter(l=>l.trim());if(o.dup||o.ic){const seen=new Set();L=L.filter(l=>{const k=o.ic?l.toLowerCase():l;if(seen.has(k))return false;seen.add(k);return true})}return L.join('\n')}},
+ caixa:{n:'Caixa',i:'Aa',d:'Muda maiúsculas e minúsculas.',seg:['MAIÚSCULAS','minúsculas','Título','camelCase','snake_case'],
+  f:(x,o)=>{const m=o.seg||0;if(m===0)return x.toUpperCase();if(m===1)return x.toLowerCase();if(m===2)return x.toLowerCase().replace(/(^|\s)(\p{L})/gu,(a,b,c)=>b+c.toUpperCase());
+   return x.split('\n').map(l=>{const w=noAcc(l).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);return m===3?w.map((s,k)=>k?s[0].toUpperCase()+s.slice(1):s).join(''):w.join('_')}).join('\n')}},
+ ordenar:{n:'Ordenar linhas',i:'A↓',d:'Põe as linhas em ordem.',seg:['A → Z','Z → A','Por tamanho','Inverter'],
+  f:(x,o)=>{const L=x.split('\n'),m=o.seg||0,c=new Intl.Collator('pt-BR',{numeric:true});if(m===0)L.sort(c.compare);if(m===1)L.sort((a,b)=>c.compare(b,a));if(m===2)L.sort((a,b)=>a.length-b.length);if(m===3)L.reverse();return L.join('\n')}},
+ acentos:{n:'Remover acentos',i:'á/a',d:'"Ação" vira "Acao".',f:x=>noAcc(x)},
+ numerar:{n:'Numerar linhas',i:'1.',d:'Põe número no começo de cada linha.',seg:['1. ','1) ','01 '],f:(x,o)=>x.split('\n').map((l,k)=>{const m=o.seg||0;return(m===2?String(k+1).padStart(2,'0')+' ':(k+1)+(m===1?') ':'. '))+l}).join('\n')},
+ prefixo:{n:'Prefixo e sufixo',i:'"…"',d:'Ex.: aspas e vírgula para virar lista.',seg:['"linha",',"'linha',",'- linha'],f:(x,o)=>{const m=o.seg||0;return x.split('\n').map(l=>m===0?`"${l}",`:m===1?`'${l}',`:'- '+l).join('\n')}}};
+let order=['limpar','caixa','ordenar','acentos','numerar','prefixo'],fav=new Set(['limpar']),steps=[],cur='limpar';
+const inp=document.getElementById('inp'),res=document.getElementById('res');
+const defOpts=k=>{const o={};(T[k].o||[]).forEach(([key,,v])=>o[key]=!!v);if(T[k].seg)o.seg=0;return o};
+function compute(upto=steps.length){let x=inp.value;for(let k=0;k<upto;k++){const s=steps[k];x=s.k==='manual'?s.v:T[s.k].f(x,s.o)}return x}
+function draw(){
+ res.value=compute();
+ const ch=document.getElementById('chips');
+ ch.innerHTML=steps.length?steps.map((s,k)=>`<button class="chip${k===steps.length-1?' on':''}" data-k="${k}" title="Voltar até aqui">${esc(s.k==='manual'?'Edição manual':T[s.k].n)}</button>`).join('<span class="hint">›</span>'):'<span class="hint">Nenhuma ferramenta aplicada: o Resultado é igual à Entrada.</span>';
+ const last=steps[steps.length-1],t=T[cur];
+ document.getElementById('wtool').textContent=t.n;
+ const o=last&&last.k===cur?last.o:null;
+ let h=`<h4>${esc(t.n)}</h4><div class="d">${esc(t.d)}</div>`;
+ if(t.o)h+=t.o.map(([key,l])=>`<label><input type="checkbox" data-o="${key}" ${o&&o[key]?'checked':''} ${o?'':'disabled'}>${esc(l)}</label>`).join('');
+ if(t.seg)h+=t.seg.map((l,k)=>`<label><input type="radio" name="seg" data-s="${k}" ${o&&(o.seg||0)===k?'checked':''} ${o?'':'disabled'}>${esc(l)}</label>`).join('');
+ if(!t.o&&!t.seg)h+='<div class="d">Sem opções.</div>';
+ if(!o)h+=`<div class="d" style="margin-top:8px">Clique no quadradinho para aplicar.</div>`;
+ h+=`<button class="star" id="fav">${fav.has(cur)?'★ Favorita':'☆ Favoritar'}</button>`;
+ document.getElementById('opts').innerHTML=h;
+ const ord=[...order.filter(k=>fav.has(k)),...order.filter(k=>!fav.has(k))];
+ document.getElementById('rail').innerHTML=`<button class="cat">Fav</button><button class="cat on">Texto</button><button class="cat" title="Na prévia só Texto">Dev</button><button class="cat" title="Na prévia só Texto">Dados</button><div class="sep"></div>`+ord.map(k=>`<button class="sq${k===cur?' on':''}" data-t="${k}" title="${esc(T[k].n)}" aria-label="${esc(T[k].n)}">${esc(T[k].i)}${fav.has(k)?'<span class="f">★</span>':''}</button>`).join('');
+ const a=inp.value,b=res.value,ln=s=>s?s.split('\n').length:0;
+ document.getElementById('st1').textContent=`${ln(a)} → ${ln(b)} linhas · ${a.length} → ${b.length} caracteres`}
+document.getElementById('rail').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b)return;const k=b.dataset.t;cur=k;const last=steps[steps.length-1];if(!last||last.k!==k)steps.push({k,o:defOpts(k)});draw()});
+document.getElementById('opts').addEventListener('change',e=>{const last=steps[steps.length-1];if(!last||last.k!==cur)return;if(e.target.dataset.o)last.o[e.target.dataset.o]=e.target.checked;if(e.target.dataset.s)last.o.seg=+e.target.dataset.s;draw()});
+document.getElementById('opts').addEventListener('click',e=>{if(e.target.id!=='fav')return;fav.has(cur)?fav.delete(cur):fav.add(cur);draw()});
+document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;steps=steps.slice(0,+c.dataset.k+1);const l=steps[steps.length-1];if(l.k!=='manual')cur=l.k;draw()});
+res.addEventListener('input',()=>{const last=steps[steps.length-1];if(last&&last.k==='manual')last.v=res.value;else steps.push({k:'manual',v:res.value});const pos=res.selectionStart;draw();res.setSelectionRange(pos,pos)});
+inp.addEventListener('input',draw);
+document.getElementById('undo').addEventListener('click',()=>{steps.pop();const l=steps[steps.length-1];if(l&&l.k!=='manual')cur=l.k;draw()});
+document.getElementById('reset').addEventListener('click',()=>{steps=[];draw()});
+document.getElementById('copy').addEventListener('click',e=>{const b=e.currentTarget;navigator.clipboard&&navigator.clipboard.writeText(res.value).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar',1200)}).catch(()=>{res.select()})});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='z'&&document.activeElement!==res&&document.activeElement!==inp&&!e.target.matches('.note')){e.preventDefault();document.getElementById('undo').click()}});
+draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Modelo de .gitignore do ToolBox para Node.js. Escrito para o projeto (MIT OR Apache-2.0).
+# As linhas com # não vão para o resultado.
+node_modules/
+dist/
+build/
+coverage/
+.npm/
+.eslintcache
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env
+.env.*
+!.env.example

@@ -1,0 +1,11 @@
+# Modelo de .gitignore do ToolBox para Go. Escrito para o projeto (MIT OR Apache-2.0).
+# As linhas com # não vão para o resultado.
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+go.work.sum

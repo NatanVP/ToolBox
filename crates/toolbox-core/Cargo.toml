@@ -1,0 +1,66 @@
+[package]
+name = "toolbox-core"
+description = "Núcleo portável do ToolBox: configuração, modelo de menu, ações, eventos e máquina de gestos."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+# `display` grava o studio.toml do Estúdio (studio/config.rs); o mesmo recurso que o
+# toolbox-settings já usa.
+toml = { workspace = true, features = ["display"] }
+# Ferramentas de texto (transform.rs). Todas MIT OR Apache-2.0 (base64, getrandom,
+# serde_json, sha1, sha2, md-5, png, qrcode, yaml-rust2), conferidas no `cargo metadata`;
+# a transitiva `foldhash` (yaml-rust2 → hashlink) é Zlib, também permissiva.
+# Validação de JSON com linha e coluna do erro; a formatação é própria, sem reordenar chaves
+# nem arredondar números. Já vinha no Cargo.lock.
+serde_json = { version = "1", default-features = false, features = ["std"] }
+# YAML↔JSON com a ordem das chaves preservada; Rust puro, sem `unsafe` de C.
+yaml-rust2 = { version = "0.13", default-features = false }
+# Base64 padrão e URL-safe. Já vinha no Cargo.lock.
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+# Hashes SHA-256, SHA-1 e MD5 em hex (RustCrypto).
+sha2 = { version = "0.10", default-features = false }
+sha1 = { version = "0.10", default-features = false }
+md-5 = { version = "0.10", default-features = false }
+# CSPRNG do sistema para senhas e UUID v4. Já vinha no Cargo.lock.
+getrandom = { version = "0.4", default-features = false }
+# Matriz do QR code (sem a feature `image`); o PNG é montado com o `png`.
+qrcode = { version = "0.14", default-features = false }
+# PNG do QR em memória. Já vinha no Cargo.lock (mesma versão do toolbox-linux).
+png = "0.17"
+# Estúdio, ferramentas de texto (studio/tools/text.rs). Licenças conferidas no
+# `cargo metadata`: regex, regex-syntax e unicode-segmentation são MIT OR Apache-2.0;
+# unicode-normalization é (MIT OR Apache-2.0) AND Unicode-3.0 (tabelas do Unicode, permissiva);
+# similar é Apache-2.0; a transitiva tinyvec é Zlib OR Apache-2.0 OR MIT.
+# Localizar e substituir, Extrair e Prefixo e sufixo: regex com `\b` e classes Unicode.
+regex = { version = "1", default-features = false, features = ["std", "unicode", "perf"] }
+# Posição (coluna) do erro de uma regex inválida, sem ecoar o padrão. Já vinha no Cargo.lock.
+regex-syntax = { version = "0.8", default-features = false, features = ["std"] }
+# Diff de linhas de Comparar textos (Patience/Myers) e diff por palavras (`word_diff`),
+# sem as features de texto.
+similar = { version = "2", default-features = false }
+# Grafemas: contagem de caracteres (emoji = 1) e largura na quebra de linhas. Já vinha no
+# Cargo.lock.
+unicode-segmentation = "1"
+# NFD para Remover acentos (decompõe e tira as marcas combinantes).
+unicode-normalization = { version = "0.1", default-features = false, features = ["std"] }
+# Markdown → HTML (GFM: tabelas, tachado, tarefas) e títulos do Sumário de Markdown, que
+# ignora blocos de código. Só a feature `html` (sem o `getopts` do binário). Licenças no
+# `cargo metadata`: pulldown-cmark e pulldown-cmark-escape são MIT; as transitivas bitflags e
+# unicase são MIT OR Apache-2.0, e memchr é Unlicense OR MIT.
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+# Estúdio, ferramentas de Dev (studio/tools/dev.rs). Licenças conferidas no `cargo metadata`.
+# Formatar XML: leitor de eventos com posição do erro (MIT). Já vinha no Cargo.lock.
+quick-xml = { version = "0.41", default-features = false }
+# Formatar SQL: quebra de cláusulas e caixa das palavras-chave (MIT OR Apache-2.0).
+sqlformat = { version = "0.5", default-features = false }
+# HMAC da ferramenta Hash, sobre o `sha2`/`sha1`/`md-5` da mesma família RustCrypto
+# (MIT OR Apache-2.0). 0.12 casa com o `digest` 0.10 que eles usam.
+hmac = { version = "0.12", default-features = false }
+
+[lints]
+workspace = true

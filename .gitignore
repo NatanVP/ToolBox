@@ -1,0 +1,23 @@
+/target
+**/target
+research/repos/
+*.log.tmp
+.batch.out
+research/spikes/.*.out
+
+# Notas de passagem locais
+HANDOFF-*.md
+
+# Ambiente e configuração local (nunca versionar)
+.env
+.env.*
+*.local.toml
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs gerados pelos spikes (resumidos nos relatórios de docs/research)
+research/spikes/**/logs/
+research/spikes/**/*.log

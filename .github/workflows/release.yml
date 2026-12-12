@@ -1,0 +1,130 @@
+# Em cada tag v*: compila em release, monta ToolBox-<versão>-linux-x86_64.tar.gz com
+# scripts/package-release.sh, gera SHA256SUMS e publica o Release. Quem baixa não compila nada.
+# Compilado no Ubuntu 24.04: os binários pedem glibc 2.39+ (toda distro com Plasma 6.3+ tem).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Compilar e empacotar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Dependências de compilação
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential clang libclang-dev pkg-config jq \
+            libpipewire-0.3-dev libxkbcommon-dev libwayland-dev
+
+      - name: Rust 1.95
+        run: |
+          rustup toolchain install 1.95 --profile minimal
+          rustup default 1.95
+
+      # A tag precisa bater com a versão do Cargo.toml: o binário diz a mesma versão do pacote.
+      - name: Versão
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=${TAG#v}
+          cargo_version=$(cargo metadata --format-version 1 --no-deps --locked \
+            | jq -r '.packages[] | select(.name == "toolboxd") | .version')
+          if [[ $version != "$cargo_version" ]]; then
+            echo "::error::a tag $TAG não bate com a versão $cargo_version do Cargo.toml"
+            exit 1
+          fi
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+
+      - name: Compilar (release)
+        run: |
+          cargo build --release --locked -p toolboxd -p toolbox-settings
+          strip target/release/toolboxd target/release/toolbox-settings target/release/toolbox-studio
+
+      - name: Empacotar
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          scripts/package-release.sh "$VERSION" target/release dist
+          # Fontes da tag com as dependências, para recompilar sem rede (LGPL). Acrescenta a
+          # soma: tem de vir depois do pacote dos binários.
+          scripts/package-source.sh "$VERSION" dist
+          cat dist/SHA256SUMS
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publicar o Release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Só este job escreve no repositório (cria o Release), com o GITHUB_TOKEN padrão.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist
+          path: dist
+
+      - name: Notas e publicação
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          name="ToolBox-$VERSION-linux-x86_64"
+          cat >notes.md <<NOTES
+          ## Instalar (KDE Plasma 6.3+ em Wayland, x86_64)
+
+          Baixe os dois arquivos numa pasta nova e só sua (criada com \`mktemp -d\`) e confira a
+          soma antes de extrair.
+
+          \`\`\`bash
+          awk -v archive="$name.tar.gz" '\$2 == archive && NF == 2' SHA256SUMS | sha256sum --check --strict &&
+              tar -xzf "$name.tar.gz" &&
+              cd "$name" &&
+              ./install-release.sh
+          \`\`\`
+
+          Não precisa compilar. O instalador roda sem root, confere a sessão e a distro e
+          pergunta antes de instalar pacotes ou a regra udev com sudo (\`--yes\` não pergunta,
+          \`--no-deps\` pula os pacotes). Para atualizar, rode o \`install-release.sh\` do release
+          novo. Para remover, use \`./uninstall-release.sh\`. A regra udev é compartilhada e só é
+          removida se você pedir explicitamente com \`--remove-udev\`.
+
+          ## Fontes e LGPL
+
+          O ToolBox usa interfaces geradas a partir dos protocolos Plasma Wayland screencast e
+          blur, cobertos pela LGPL-2.1-or-later. Os testes e exemplos também usam fake-input. Os
+          créditos e a licença estão em \`licenses/THIRD-PARTY.md\` e na pasta de
+          wayland-protocols-plasma em \`licenses/crates\`. O arquivo \`ToolBox-$VERSION-src.tar.gz\`
+          desta versão inclui os protocolos e as instruções (\`docs/LGPL-recompilar.md\`) para
+          modificá-los e recompilar os executáveis. É permitida a modificação para uso próprio e
+          a engenharia reversa para depurar essas modificações.
+          NOTES
+          gh release create "$TAG" dist/"$name".tar.gz dist/"ToolBox-$VERSION-src.tar.gz" dist/SHA256SUMS \
+            --title "ToolBox $VERSION" --notes-file notes.md --generate-notes --verify-tag

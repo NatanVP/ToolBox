@@ -1,0 +1,14 @@
+<!-- Mouse do ToolBox. Desenho original do ToolBox. Visto de cima, frente para cima; mesmo traço do controle.
+     Cores neutras como em controle.svg. Proporção: o grupo é desenhado com scale(1.22 0.92) em torno de x=200.
+     Ids: botao-frente (lateral de cima), botao-tras (lateral de baixo), corpo, clique-esq, clique-dir, roda, linhas, seta. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 10 370 460" width="370" height="460">
+<g transform="translate(200 0) scale(1.22 0.92) translate(-200 0)">
+<path id="botao-frente" d="M104 236C92 236 86 244 86 254V272C86 282 92 288 104 288Z" fill="#f6f1e7" stroke="#1b2033" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="botao-tras" d="M104 298C92 298 86 306 86 316V334C86 344 92 350 104 350Z" fill="#f6f1e7" stroke="#1b2033" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="corpo" d="M200 40C262 40 292 90 296 170C300 260 304 360 290 420C276 476 240 496 200 496C160 496 124 476 110 420C96 360 100 260 104 170C108 90 138 40 200 40Z" fill="#f6f1e7" stroke="#1b2033" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="clique-esq" d="M200 44V196C160 206 130 204 106 196" fill="none" stroke="#1b2033" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path id="clique-dir" d="M200 196C240 206 270 204 294 196" fill="none" stroke="#1b2033" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect id="roda" x="188" y="84" width="24" height="58" rx="12" fill="#f6f1e7" stroke="#1b2033" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M194 100h12M194 112h12M194 124h12" stroke="#a3a8b3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="linhas" d="M124 232C132 330 144 420 172 480M276 232C268 330 256 420 228 480M146 300C170 316 230 316 254 300" fill="none" stroke="#a3a8b3" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="seta" d="M40 292H70M60 282l12 10-12 10" fill="none" stroke="#f2a93b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

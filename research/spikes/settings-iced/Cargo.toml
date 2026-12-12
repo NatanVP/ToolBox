@@ -1,0 +1,19 @@
+[package]
+name = "toolbox-settings-iced-spike"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+[workspace]
+
+[dependencies]
+# Só no spike: comparação com o egui (docs/research/16-janela-configuracoes.md).
+# iced 0.14 é MIT. Renderizador tiny-skia (CPU), sem wgpu nem x11.
+iced = { version = "=0.14.0", default-features = false, features = ["tiny-skia", "wayland", "thread-pool", "crisp", "image-without-codecs"] }
+toolbox-radial = { path = "../../../crates/toolbox-radial" }
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

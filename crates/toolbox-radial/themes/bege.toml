@@ -1,0 +1,167 @@
+# Bege (canvas 32): retrocomputação, teclas bege em relevo e centro de monitor de fósforo.
+title = "Bege"
+
+[palette]
+background = "#d9d2c0"
+surface = "#e9e3d3"
+text = "#2b2a26"
+muted = "#6b6656"
+accent = "#f08a24"
+accent_text = "#2b2a26"
+border = "#b4ab94"
+
+[font]
+family = "ToolBox Console"
+weight = 600
+size = 11.0
+
+[ring]
+style = "panel"
+color = "@surface"
+radius = 24.0
+border = "@border"
+border_width = 2.0
+shade = "#c9c1ab"
+focus = "transparent"
+
+[item]
+shape = "rounded"
+size = 62.0
+radius = 4.0
+fill = "#f3efe4"
+border = "@border"
+border_width = 2.0
+tint_icons = true
+icon = "@text"
+icon_size = 24.0
+shadow = { color = "@border", x = 0.0, y = 4.0 }
+
+[item_focus]
+fill = "@accent"
+border = "#9a5512"
+border_width = 2.0
+icon = "@text"
+# A tecla afunda: desce 3 px e a sombra encolhe para 1 px.
+lift = 3.0
+shadow = { color = "#9a5512", x = 0.0, y = 1.0 }
+
+[label]
+content = "name"
+position = "below"
+color = "@muted"
+focus_color = "@text"
+size = 11.0
+
+[center]
+shape = "rounded"
+fill = "#1e2a1e"
+border = "@border"
+border_width = 6.0
+text = "#9cff9c"
+size = 22.0
+font = "VT323"
+
+[pill]
+fill = "#1e2a1e"
+border = "@border"
+border_width = 3.0
+radius = 0.0
+text = "#9cff9c"
+size = 20.0
+accent = "#9cff9c"
+track = "#9cff9c33"
+indicator = "none"
+font = "VT323"
+
+[recording]
+fill = "#1e2a1e"
+bars = "#9cff9c"
+
+[notice]
+fill = "#1e2a1e"
+text = "@accent"
+accent = "@accent"
+
+[info]
+fill = "#1e2a1e"
+text = "#9cff9c"
+accent = "#9cff9c"
+
+[window]
+background = "@surface"
+border = "@border"
+field = "#f3efe4"
+text = "@text"
+dim = "@muted"
+highlight = "@accent"
+star = "@accent"
+radius = 10.0
+border_width = 1.5
+opacity = 1.0
+shadow = { color = "@border", x = 0.0, y = 4.0 }
+ok = "#3d7a2e"
+danger = "#b4322a"
+
+[animation]
+open = "type"
+duration_ms = 40
+stagger_ms = 110
+
+# Tratamento dos ícones conforme o canvas aprovado.
+[icons]
+style = "pixel"
+stroke_width = 1.9
+grid = 20
+
+# Quatro versões do canvas aprovado (anim.py, V), na ordem A–D.
+[motion]
+pack = "a"
+
+[[motion.variant]]
+name = "Digitação"
+open = "type"
+close = "typeout"
+focus = "invert"
+select = "invert"
+burst = false
+loop = "caret"
+pill = "type"
+bars = "blocks"
+duration_ms = 40
+stagger_ms = 110
+
+[[motion.variant]]
+name = "Zoom de janela"
+open = "zoomrects"
+close = "zoomout"
+focus = "invert"
+select = "flash"
+burst = false
+loop = "led"
+pill = "pop"
+bars = "blocks"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Pontilhado"
+open = "dither"
+close = "ditherout"
+focus = "blink"
+select = "invert"
+burst = false
+loop = "ditherpat"
+pill = "fade"
+bars = "blocks"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Disquete"
+open = "disk"
+close = "diskout"
+focus = "lift"
+select = "press"
+burst = false
+loop = "led"
+pill = "slide"
+bars = "blocks"
+duration_ms = 300

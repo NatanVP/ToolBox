@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ToolBox — Configurações
+Comment=Menu, temas, Estúdio e ajustes do ToolBox
+Icon=toolbox
+Exec="@BINDIR@/toolbox-settings"
+Categories=Settings;
+Keywords=configurações;ajustes;tema;

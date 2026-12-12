@@ -1,0 +1,8 @@
+# Modelo de .gitignore do ToolBox para macOS. Escrito para o projeto (MIT OR Apache-2.0).
+# As linhas com # não vão para o resultado.
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes

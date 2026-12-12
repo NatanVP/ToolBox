@@ -1,0 +1,157 @@
+# Blocos (canvas 29): peças de montar coloridas com pinos, sobre uma base cinza.
+title = "Blocos"
+
+[palette]
+background = "#e8e3d5"
+surface = "#8b8b8b"
+text = "#1b1b1b"
+muted = "#5c5c5c"
+accent = "#f2cd37"
+accent_text = "#1b1b1b"
+border = "#ffffff"
+
+[font]
+family = "Nunito"
+weight = 800
+size = 14.0
+
+[ring]
+style = "disc"
+color = "@surface"
+shade = "#00000033"
+focus = "transparent"
+
+[item]
+shape = "brick"
+size = 64.0
+radius = 4.0
+fill = ["#d01012", "#0055bf", "#f2cd37", "#237841"]
+border = "transparent"
+tint_icons = true
+icon = "#ffffff"
+icon_size = 24.0
+shade = "#00000040"
+
+[item_focus]
+fill = ["#d01012", "#0055bf", "#f2cd37", "#237841"]
+border = "@border"
+border_width = 3.0
+icon = "#ffffff"
+lift = -6.0
+shadow = { color = "#0000004d", x = 0.0, y = 8.0 }
+
+[label]
+content = "none"
+color = "@text"
+focus_color = "@text"
+
+[center]
+shape = "rounded"
+fill = "@accent"
+border = "transparent"
+text = "@text"
+size = 18.0
+font = "ToolBox Blocks"
+
+[pill]
+fill = "#ffffff"
+border = "transparent"
+radius = 6.0
+text = "@text"
+size = 14.0
+accent = "#d01012"
+track = "#0000001f"
+indicator = "none"
+
+[recording]
+fill = "#ffffff"
+bars = "#d01012"
+
+[notice]
+fill = "#d01012"
+text = "#ffffff"
+accent = "@accent"
+
+[info]
+fill = "#ffffff"
+text = "@text"
+accent = "#0055bf"
+
+[window]
+background = "@background"
+border = "@surface"
+field = "#ffffff"
+text = "@text"
+dim = "@muted"
+highlight = "#0055bf"
+star = "@accent"
+radius = 6.0
+border_width = 2.0
+opacity = 1.0
+shadow = { color = "#0000004d", x = 0.0, y = 8.0 }
+ok = "#237841"
+danger = "#c91a09"
+
+[animation]
+open = "drop"
+duration_ms = 300
+stagger_ms = 70
+
+# Tratamento dos ícones conforme o canvas aprovado.
+[icons]
+stroke_width = 3.0
+volume = { color = "#00000059", x = 0.0, y = 2.0 }
+tile = { color = "#0055bf", radius = 4.0 }
+
+# Quatro versões do canvas aprovado (anim.py, V), na ordem A–D.
+[motion]
+pack = "b"
+
+[[motion.variant]]
+name = "Queda"
+open = "drop"
+close = "dropout"
+focus = "lift"
+select = "press"
+burst = false
+loop = "studs"
+pill = "drop"
+bars = "bars"
+duration_ms = 300
+stagger_ms = 70
+
+[[motion.variant]]
+name = "Empilhar"
+open = "brickstack"
+close = "fallout"
+focus = "bounce"
+select = "squash"
+burst = false
+loop = "floatbrick"
+pill = "drop"
+bars = "blocks"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Encaixe"
+open = "snap"
+close = "popout"
+focus = "presslp"
+select = "press"
+burst = true
+loop = "studs"
+pill = "pop"
+bars = "bars"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Cambalhota"
+open = "tumble"
+close = "tumbleout"
+focus = "tilt"
+select = "spin360"
+burst = false
+loop = "floatbrick"
+pill = "drop"
+bars = "bars"
+duration_ms = 300

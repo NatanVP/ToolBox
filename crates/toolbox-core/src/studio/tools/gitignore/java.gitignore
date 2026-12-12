@@ -1,0 +1,12 @@
+# Modelo de .gitignore do ToolBox para Java (Maven e Gradle). Escrito para o projeto (MIT OR Apache-2.0).
+# As linhas com # não vão para o resultado.
+*.class
+*.jar
+*.war
+*.ear
+*.log
+target/
+build/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+hs_err_pid*

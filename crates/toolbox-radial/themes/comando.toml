@@ -1,0 +1,155 @@
+# Comando (canvas 04): paleta de comandos escura, com atalho numérico em selo e foco vermelho.
+title = "Comando"
+
+[palette]
+background = "#0b0b0c"
+surface = "#161618"
+text = "#ededed"
+muted = "#a1a1a6"
+accent = "#ff6363"
+accent_text = "#ffffff"
+border = "#2a2a2e"
+
+[font]
+family = "Inter"
+weight = 500
+size = 14.0
+
+[ring]
+style = "ring"
+color = "#232326"
+width = 1.0
+focus = "transparent"
+
+[item]
+shape = "rounded"
+size = 72.0
+radius = 14.0
+fill = "@surface"
+border = "@border"
+border_width = 1.0
+tint_icons = true
+icon = "@muted"
+icon_size = 24.0
+# Atalho numérico no canto, em monoespaçada.
+badge = { show = true, fill = "@border", text = "#c7c7cc", size = 11.0, font = "JetBrains Mono" }
+
+[item_focus]
+fill = "#1f1f23"
+border = "@accent"
+border_width = 1.0
+icon = "@accent"
+halo = "#ff636326"
+halo_width = 4.0
+
+[label]
+content = "none"
+color = "@text"
+focus_color = "@text"
+
+[center]
+shape = "rounded"
+fill = "@surface"
+border = "@border"
+border_width = 1.0
+text = "@text"
+size = 14.0
+
+[pill]
+fill = "@surface"
+border = "@border"
+border_width = 1.0
+radius = 10.0
+text = "@text"
+size = 13.0
+accent = "@accent"
+track = "#ffffff1a"
+indicator = "dot"
+
+[recording]
+fill = "@surface"
+bars = "@text"
+
+[notice]
+fill = "@surface"
+text = "#ffd696"
+accent = "#f5a623"
+
+[info]
+fill = "@surface"
+text = "@text"
+accent = "@accent"
+
+[window]
+background = "@background"
+border = "@border"
+field = "@surface"
+text = "@text"
+dim = "#8e8e93"
+highlight = "@accent"
+star = "#f6be00"
+radius = 12.0
+ok = "#4cd964"
+danger = "#ff6363"
+
+[animation]
+open = "fade"
+duration_ms = 180
+stagger_ms = 30
+
+# Tratamento dos ícones conforme o canvas aprovado.
+[icons]
+stroke_width = 1.6
+
+# Quatro versões do canvas aprovado (anim.py, V), na ordem A–D.
+[motion]
+pack = "d"
+
+[[motion.variant]]
+name = "Esmaecer"
+open = "fade"
+close = "fadeout"
+focus = "glow"
+select = "press"
+burst = false
+loop = "caret"
+pill = "fade"
+bars = "bars"
+duration_ms = 180
+stagger_ms = 30
+
+[[motion.variant]]
+name = "Janela que desce"
+open = "slidedown"
+close = "slideup"
+focus = "lift"
+select = "flash"
+burst = false
+loop = "shimmer"
+pill = "rise"
+bars = "bars"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Holofote"
+open = "spotlight"
+close = "blurout"
+focus = "glow"
+select = "press"
+burst = false
+loop = "breathe"
+pill = "fade"
+bars = "dots"
+duration_ms = 300
+
+[[motion.variant]]
+name = "Teclas"
+open = "keycap"
+close = "fadeout"
+focus = "presslp"
+select = "press"
+burst = false
+loop = "caret"
+pill = "pop"
+bars = "bars"
+duration_ms = 300

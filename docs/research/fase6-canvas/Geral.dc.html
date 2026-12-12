@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurações — Animação e geral</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Press+Start+2P&amp;family=Nunito:wght@600;800&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@500;600&amp;family=Jost:wght@500;700&amp;family=Rubik:wght@500;700&amp;family=Rajdhani:wght@600;700&amp;family=DM+Sans:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#060607}
+a{color:inherit}a:hover{opacity:.85}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@keyframes slide{0%,100%{transform:translateX(0)}50%{transform:translateX(180px)}}
+</style>
+</helmet>
+<div style="width:1280px;height:820px;box-sizing:border-box;padding:14px;background:{{P.bg}};font-family:{{P.font}};color:{{P.text}};font-size:13px;transition:background .3s">
+<div style="height:100%;display:flex;overflow:hidden;background:{{P.panel}};border:{{P.bw}} solid {{P.border}};border-radius:{{P.r2}};box-shadow:{{P.shadow}}">
+
+<nav style="width:236px;flex-shrink:0;display:flex;flex-direction:column;padding:14px 10px;gap:4px;background:{{P.side}};border-right:{{P.bw}} solid {{P.border}}">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 8px 14px">
+<div style="width:28px;height:28px;border-radius:{{P.r}};background:{{P.accent}};display:flex;align-items:center;justify-content:center;color:{{P.at}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5"></circle></svg></div>
+<div><div style="font-family:{{P.head}};font-size:{{P.brand}};font-weight:700">ToolBox</div><div style="color:{{P.muted}};font-size:11px">Configurações</div></div>
+</div>
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:{{P.r}};color:{{P.muted}};text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>Temas</a>
+<a href="Menu.dc.html" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:{{P.r}};color:{{P.muted}};text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v6M21 12h-6M12 21v-6M3 12h6"></path></svg>Menu</a>
+<a href="Geral.dc.html" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:{{P.r}};background:{{P.s2}};color:{{P.text}};text-decoration:none;font-weight:600;box-shadow:inset 3px 0 0 {{P.accent}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Animação e geral</a>
+</nav>
+
+<main style="flex:1;min-width:0;display:flex;flex-direction:column">
+<header style="padding:18px 24px 14px;border-bottom:{{P.bw}} solid {{P.border}}">
+<h1 style="margin:0;font-family:{{P.head}};font-size:{{P.h1}};font-weight:700">Animação e geral</h1>
+<p style="margin:4px 0 0;color:{{P.muted}}">Valores para todos os temas. Cada tema pode sobrescrever na página Temas.</p>
+</header>
+
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;padding:16px 24px;align-content:start">
+<div style="display:flex;flex-direction:column;gap:16px">
+<section aria-label="Tema desta janela" style="display:flex;flex-direction:column;gap:8px">
+<span style="color:{{P.muted}};font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Tema desta janela</span>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+<sc-for list="{{wins}}" as="w" hint-placeholder-count="12"><button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="{{w.style}}"><span style="{{w.sw}}"><span style="{{w.bar}}"></span></span><span style="font-size:11.5px;white-space:nowrap">{{w.label}}</span></button></sc-for>
+</div>
+</section>
+
+<section aria-label="Movimento" style="display:flex;flex-direction:column;gap:8px">
+<span style="color:{{P.muted}};font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Movimento</span>
+<div style="background:{{P.surface}};border:{{P.bw}} solid {{P.border}};border-radius:{{P.r2}};overflow:hidden">
+<div style="padding:12px 16px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid {{P.line}}">
+<div style="display:flex;align-items:baseline"><label for="gv" style="font-weight:600">Velocidade</label><span style="margin-left:auto;font-family:'JetBrains Mono';font-size:12px;background:{{P.s2}};border-radius:{{P.r}};padding:2px 7px">{{speedLabel}}</span></div>
+<div aria-hidden="true" style="height:26px;border-radius:{{P.r}};background:{{P.panel}};display:flex;align-items:center;padding:0 12px"><span style="{{ball}}"></span></div>
+<input id="gv" type="range" min="0.25" max="1.5" step="0.05" value="{{speed}}" onInput="{{setSpeed}}" style="width:100%;accent-color:{{P.accent}}">
+</div>
+<div style="padding:12px 16px;display:flex;align-items:center;gap:12px">
+<span style="font-weight:600;flex:1">Intensidade</span>
+<div style="display:flex;background:{{P.panel}};border-radius:{{P.r}};padding:3px;gap:3px">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="4"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="{{l.style}}">{{l.label}}</button></sc-for>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:16px">
+<section aria-label="Preferências" style="display:flex;flex-direction:column;gap:8px">
+<span style="color:{{P.muted}};font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Menu</span>
+<div style="background:{{P.surface}};border:{{P.bw}} solid {{P.border}};border-radius:{{P.r2}};overflow:hidden">
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="3">
+<div style="padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid {{P.line}}">
+<div style="flex:1"><div style="font-weight:600">{{t.label}}</div><div style="color:{{P.muted}};font-size:12px">{{t.hint}}</div></div>
+<button role="switch" aria-checked="{{t.on}}" aria-label="{{t.label}}" onClick="{{t.flip}}" style="{{t.track}}"><span style="{{knob}}"></span></button>
+</div>
+</sc-for>
+<div style="padding:12px 16px;display:flex;align-items:center;gap:12px">
+<span style="font-weight:600;flex:1">Fundo padrão</span>
+<div style="display:flex;background:{{P.panel}};border-radius:{{P.r}};padding:3px;gap:3px">
+<sc-for list="{{bgs}}" as="b" hint-placeholder-count="3"><button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="{{b.style}}">{{b.label}}</button></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Backup" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<button style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;text-align:left;background:{{P.surface}};border:{{P.bw}} solid {{P.border}};border-radius:{{P.r2}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 15v5h14v-5"></path></svg><span style="font-weight:700">Exportar</span><span style="color:{{P.muted}};font-size:12px">Menu, temas e preferências num arquivo.</span></button>
+<button style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;text-align:left;background:{{P.surface}};border:{{P.bw}} solid {{P.border}};border-radius:{{P.r2}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 15v5h14v-5"></path></svg><span style="font-weight:700">Importar</span><span style="color:{{P.muted}};font-size:12px">Mostra o que vai rodar antes de gravar.</span></button>
+</section>
+</div>
+</div>
+
+<footer style="display:flex;align-items:center;gap:10px;padding:12px 24px;border-top:{{P.bw}} solid {{P.border}};background:{{P.side}}">
+<span style="width:7px;height:7px;border-radius:50%;background:{{P.accent}}"></span><span style="color:{{P.muted}}">1 alteração: tema desta janela</span>
+<button style="margin-left:auto;height:32px;padding:0 12px;background:transparent;border:{{P.bw}} solid {{P.border}};border-radius:{{P.r}};color:{{P.muted}}">Desfazer</button>
+<button style="height:32px;padding:0 16px;border:{{P.bw}} solid {{P.btnBorder}};border-radius:{{P.r}};background:{{P.accent}};color:{{P.at}};font-weight:700;box-shadow:{{P.btnShadow}}">Salvar</button>
+</footer>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={win:'Arcade',speed:0.6,level:'Médio',loop:true,kde:true,desc:true,bg:'Anel'};}
+  renderVals(){
+    const s=this.state,set=(o)=>this.setState(o);
+    const mk=(bg,panel,side,surface,s2,border,line,text,muted,accent,at,font,head,r,r2,o={})=>({bg,panel,side,surface,s2,border,line,text,muted,accent,at,font,head,r:r+'px',r2:r2+'px',bw:'1px',h1:'22px',brand:'14px',shadow:'none',btnBorder:accent,btnShadow:'none',...o});
+    const W={
+      'ToolBox':mk('#07090d','#0e1116','#0a0d12','#151b24','#1c2330','#263040','#1e2631','#e6edf3','#8b98a8','#4cc2ff','#06121a','Inter','Inter',8,12),
+      'Comando':mk('#060607','#0f0f11','#0b0b0d','#161618','#1f1f23','#2a2a2e','#222226','#ededed','#9a9aa0','#ff6363','#ffffff','Inter','Inter',8,12),
+      'Noturno':mk('#050506','#0e0f10','#0a0b0c','#141516','#1c1d20','#26282d','#1e2024','#f7f8f8','#8a8f98','#5e6ad2','#ffffff','Inter','Inter',6,8),
+      'Jellykit':mk('#fbe9f2','#ffffff','#fff4f9','#fff4f9','#ffe3f1','#f0c6da','#f6d9e7','#2a1830','#6f4560','#ff8fc7','#2a1830','Nunito','Nunito',14,20,{shadow:'0 10px 30px #ff8fc733'}),
+      'Fósforo':mk('#010302','#050a06','#030704','#0a140c','#0f1f13','#1d3a24','#14281a','#b9ffcf','#5fae78','#3dff7a','#03140a','IBM Plex Mono','IBM Plex Mono',2,2,{shadow:'0 0 24px #3dff7a22'}),
+      'Arcade':mk('#08080f','#10101a','#0c0c16','#1a1a2c','#2d2d4a','#5a5a8a','#2d2d4a','#ffffff','#a8a8d8','#ffcc00','#10101a','JetBrains Mono','"Press Start 2P"',0,0,{bw:'2px',h1:'16px',brand:'10px',btnBorder:'#ffffff',btnShadow:'4px 4px 0 #5a5a8a'}),
+      'Bauhaus':mk('#e3dccd','#f1ece2','#ebe4d6','#ffffff','#e6dfd0','#1a1a1a','#d6cfbf','#1a1a1a','#5a5650','#f4a300','#1a1a1a','Jost','Jost',0,0,{bw:'2px',h1:'26px'}),
+      'Memphis':mk('#ffe2b8','#fff4e0','#ffecd0','#ffffff','#ffe1ea','#1a1a1a','#f0dcc0','#1a1a1a','#6a5a48','#00c2a8','#1a1a1a','Rubik','Rubik',12,16,{bw:'2px',shadow:'6px 6px 0 #1a1a1a',btnBorder:'#1a1a1a',btnShadow:'3px 3px 0 #1a1a1a'}),
+      'Cyberpunk':mk('#030305','#0a0a0f','#07070b','#12121a','#1a1a22','#4a4a14','#1c1c24','#f0f0f0','#9a9aaa','#fcee0a','#0a0a0f','Rajdhani','Rajdhani',0,0,{h1:'26px',shadow:'0 0 0 1px #fcee0a33'}),
+      'Blocos':mk('#d0c9b8','#e8e3d5','#dfd9c8','#f4f0e6','#ddd6c4','#8b8b8b','#d4cdbb','#222222','#57544c','#f2cd37','#222222','DM Sans','DM Sans',4,6,{bw:'2px',btnShadow:'0 3px 0 #b39412'}),
+      'Bege':mk('#bfb7a3','#d9d2c0','#cfc8b5','#e9e3d3','#ddd5c1','#8a8170','#c8c0ab','#2a2620','#575042','#f08a24','#2a2620','IBM Plex Sans','IBM Plex Sans',2,3,{bw:'2px',shadow:'inset 1px 1px 0 #f4efe3'})
+    };
+    const names=['Seguir o menu',...Object.keys(W)];
+    const key=s.win==='Seguir o menu'?'ToolBox':s.win, P=W[key];
+    const wins=names.map(n=>{const q=W[n==='Seguir o menu'?'ToolBox':n],on=s.win===n;return{label:n==='Seguir o menu'?'Seguir menu':n,on,pick:()=>set({win:n}),
+      sw:`display:block;position:relative;height:30px;border-radius:4px;background:${q.panel};border:1px solid ${q.border};overflow:hidden`,
+      bar:`position:absolute;left:5px;right:5px;bottom:5px;height:6px;border-radius:2px;background:${q.accent}`,
+      style:`display:flex;flex-direction:column;gap:4px;padding:5px;text-align:left;border-radius:${P.r};background:${on?P.s2:P.surface};border:${P.bw} solid ${on?P.accent:P.border};color:${P.text}`}});
+    const track=(on)=>`flex-shrink:0;width:40px;height:24px;border-radius:${P.r==='0px'?'0':'12px'};border:0;padding:3px;background:${on?P.accent:P.s2};display:flex;justify-content:${on?'flex-end':'flex-start'}`;
+    const tg=(k,label,hint)=>({label,hint,on:s[k],flip:()=>set({[k]:!s[k]}),track:track(s[k])});
+    const seg=(on)=>`height:28px;padding:0 10px;border-radius:${P.r};border:0;font-size:12px;background:${on?P.accent:'transparent'};color:${on?P.at:P.muted};font-weight:${on?700:500}`;
+    return{P,wins,speed:s.speed,speedLabel:s.speed.toFixed(2).replace('.',',')+'×',setSpeed:(e)=>set({speed:parseFloat(e.target.value)}),
+      ball:`width:14px;height:14px;border-radius:${P.r==='0px'?'0':'50%'};background:${P.accent};animation:slide ${(1.2/s.speed).toFixed(2)}s cubic-bezier(.6,0,.4,1) infinite`,
+      knob:`width:18px;height:18px;border-radius:${P.r==='0px'?'0':'50%'};background:#fff;display:block`,
+      levels:['Sem','Sutil','Médio','Exagerado'].map(l=>({label:l,on:s.level===l,pick:()=>set({level:l}),style:seg(s.level===l)})),
+      toggles:[tg('loop','Loop com o menu aberto','A animação de fundo continua na tela.'),tg('kde','Respeitar “reduzir movimento”','Obedece ao KDE quando ele pede menos animação.'),tg('desc','Mostrar descrições','Uma linha sob o item em foco.')],
+      bgs:['Disco','Anel','Pílulas'].map(b=>({label:b,on:s.bg===b,pick:()=>set({bg:b}),style:seg(s.bg===b)}))};
+  }
+}
+</script>
+</body>
+</html>
